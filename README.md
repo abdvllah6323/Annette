@@ -40,6 +40,13 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 - **Logo:** the AC monogram is traced from the store's original logo and set in the new palette, with the spaced-capitals wordmark.
 - **Glassmorphism:** frosted panels sit over photography in the hero, collection cards, banners and promo panels. The header, cart drawer, search, toasts and chips are frosted too, which suits an eyewear brand.
 
+## SEO and sharing
+
+- **Titles** follow the live store's pattern, for example "Dee Sunnies | Annette Classics. Bringing you classic trends...". Every page sets its own meta description.
+- **Open Graph and X/Twitter tags** with a 1200×630 share image (`public/og-image.jpg`). It shows the logo, "Premium everyday eyewear" and the tagline "Bringing you classic trends...", with the delivery lines from the live site. `scripts/og.html` is its source.
+- **Icons:** favicon, Apple touch icon, PWA manifest with 192 and 512 icons, and JSON-LD `Store` data (name, slogan, phone, Abuja address, price range).
+- **URLs:** absolute URLs point at `https://abdvllah6323.github.io/Annette/`. Change them in `index.html` if the site moves to the client's domain.
+
 ## Motion
 
 | # | Motion | Where |

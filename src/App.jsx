@@ -1,7 +1,17 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { StoreProvider } from './store'
-import { byId, colOf } from './data'
+import { byId, colOf, naira } from './data'
+
+const DESCS = {
+  home: 'Bringing you classic trends... Premium everyday eyewear from Abuja: sunglasses, clear and anti-bluelight frames. Next-day delivery within Abuja, free delivery from ₦100K.',
+  shop: 'Shop all Annette Classics eyewear: sunglasses, clear and anti-bluelight frames, titanium and premium collections.',
+  arrivals: 'Just arrived at Annette Classics: the newest sunglasses and frames.',
+  about: 'Annette Classics is an Abuja eyewear store bringing you classic trends, delivered across Nigeria.',
+  faq: 'Delivery times, free delivery, pop-ups and returns at Annette Classics.',
+  returns: 'The Annette Classics return policy.',
+  contact: 'Contact Annette Classics in Abuja by phone or WhatsApp. We usually reply within about 10 minutes.'
+}
 import { Header, Footer, MenuDrawer, Toasts, WhatsApp } from './components/Chrome'
 import { CartDrawer, SearchOverlay } from './components/Commerce'
 import Home from './pages/Home'
@@ -50,7 +60,17 @@ export default function App() {
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
   }, [])
-  useEffect(() => { document.title = r.name === 'home' ? 'Annette Classics · Premium everyday eyewear' : `${r.title || 'Annette Classics'} · Annette Classics` }, [r])
+  // Same title pattern as the live store, plus a description per page
+  useEffect(() => {
+    const tag = 'Annette Classics. Bringing you classic trends...'
+    document.title = r.name === 'home' ? tag : `${r.title || 'Annette Classics'} | ${tag}`
+    const p = r.name === 'product' ? byId(r.id) : null
+    const desc = p
+      ? `${p.name}, ${naira(p.price)}. ${p.sun ? 'Sunglasses' : 'Clear frames'} from Annette Classics. Next-day delivery within Abuja, free delivery from ₦100K.`
+      : r.name === 'col' && r.title ? `Shop ${r.title.toLowerCase()} at Annette Classics. Bringing you classic trends... Next-day delivery within Abuja.`
+      : DESCS[r.name] || DESCS.home
+    document.querySelector('meta[name=description]')?.setAttribute('content', desc)
+  }, [r])
   const key = r.name + (r.id || '')
   return (
     <MotionConfig reducedMotion="user">
