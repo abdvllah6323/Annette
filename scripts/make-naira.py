@@ -1,5 +1,5 @@
 # Builds tiny one-glyph fonts with a Naira sign (U+20A6) made from each font's own "N"
-# plus two crossbars, because Bodoni Moda and Jost don't include the glyph.
+# plus two crossbars, because Syne and Jost don't include the glyph.
 # They're loaded under the same family names with unicode-range, so ₦ matches the text.
 from fontTools.ttLib import TTFont
 from fontTools.fontBuilder import FontBuilder
@@ -36,7 +36,6 @@ def build(src, out, family, bar):
     print(out)
 
 F = 'node_modules/@fontsource/'
-build(F + 'bodoni-moda/files/bodoni-moda-latin-500-normal.woff2', 'public/fonts/naira-bodoni-500.woff2', 'Bodoni Moda', 0.05)
-build(F + 'bodoni-moda/files/bodoni-moda-latin-500-italic.woff2', 'public/fonts/naira-bodoni-500i.woff2', 'Bodoni Moda', 0.05)
+build(F + 'syne/files/syne-latin-600-normal.woff2', 'public/fonts/naira-syne-600.woff2', 'Syne', 0.085)
 for w, bar in ((400, 0.075), (500, 0.088), (600, 0.1)):
     build(F + f'jost/files/jost-latin-{w}-normal.woff2', f'public/fonts/naira-jost-{w}.woff2', 'Jost', bar)

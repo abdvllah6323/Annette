@@ -9,8 +9,20 @@ It's built with **React, Tailwind CSS and Framer Motion** on Vite.
 ```bash
 npm install
 npm run dev      # local dev server
-npm run build    # production build into docs/
+npm run build    # builds both palettes: docs/ (forest) and docs/cream/ (cream)
+npm run dev:cream  # dev server with the cream palette
 ```
+
+## Two palettes
+
+The same site comes in two colour palettes, set at build time:
+
+| Version | Colours | Live path |
+|---|---|---|
+| A | forest `#0F3B2E`, sand `#F3EDE3`, tangerine `#FF6B2C` for buttons and accents | `/` |
+| B | cream `#F5EEE2`, black `#141211`, burnt orange `#B84A12` for buttons and accents | `/cream/` |
+
+Every colour is a CSS variable in `src/index.css`, so each palette is one block of values, with a dark version of each. Brand assets for each palette (favicon, app icons, manifest, share image) live in `public/brand/<palette>/` and come from `scripts/brand-assets.py`.
 
 `docs/` holds the built site. To publish it, go to the repo's **Settings → Pages**, choose "Deploy from a branch", then pick `main` and the `/docs` folder.
 
@@ -35,7 +47,8 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 ## Look
 
 - **Palette:** forest `#0F3B2E` (dominant), sand `#F3EDE3` (support) and tangerine `#FF6B2C` (buttons and accents only).
-- **Type:** Bodoni Moda (high-contrast fashion serif) for headings and prices, Jost (geometric sans, matching the logo's spaced wordmark) for text. Neither font has a ₦ sign, so `scripts/make-naira.py` builds a matching ₦ from each font's own N plus two bars, in tiny fonts (`public/fonts`, about 2 KB total) loaded through `unicode-range`.
+- **Type:** Syne (wide geometric display) for headings and prices, Jost (geometric sans, matching the logo's spaced wordmark) for text. Neither font has a ₦ sign, so `scripts/make-naira.py` builds a matching ₦ from each font's own N plus two bars, in tiny fonts (`public/fonts`) loaded through `unicode-range`.
+- **Icons:** [Uicons by Flaticon](https://www.flaticon.com/uicons) (regular rounded), credited in the footer as the Flaticon license requires. `scripts/extract-icons.py` copies just the 27 icons in use out of the npm package's icon fonts into `src/icons.js` as SVG paths, about 16 KB in place of several 300 KB fonts.
 - **Light and dark themes:** the toggle in the header switches themes with a circle that sweeps across the whole screen from the button (View Transitions API, with an instant fallback). The choice is remembered, and the default follows the device setting.
 - **Logo:** the AC monogram is traced from the store's original logo and set in the new palette, with the spaced-capitals wordmark.
 - **Glassmorphism:** frosted panels sit over photography in the hero, collection cards, banners and promo panels. The header, cart drawer, search, toasts and chips are frosted too, which suits an eyewear brand.
@@ -43,9 +56,9 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 ## SEO and sharing
 
 - **Titles** follow the live store's pattern, for example "Dee Sunnies | Annette Classics. Bringing you classic trends...". Every page sets its own meta description.
-- **Open Graph and X/Twitter tags** with a 1200×630 share image (`public/og-image.jpg`). It shows the logo, "Premium everyday eyewear" and the tagline "Bringing you classic trends...", with the delivery lines from the live site. `scripts/og.html` is its source.
+- **Open Graph and X/Twitter tags** with a 1200×630 share image (`public/brand/<palette>/og-image.jpg`). It shows the logo, "Premium everyday eyewear" and the tagline "Bringing you classic trends...", with the delivery lines from the live site. `scripts/og.html` is its source, and `scripts/brand-assets.py` renders it.
 - **Icons:** favicon, Apple touch icon, PWA manifest with 192 and 512 icons, and JSON-LD `Store` data (name, slogan, phone, Abuja address, price range).
-- **URLs:** absolute URLs point at `https://abdvllah6323.github.io/Annette/`. Change them in `index.html` if the site moves to the client's domain.
+- **URLs:** absolute URLs point at `https://abdvllah6323.github.io/Annette/`. They're set per palette in `.env` and `.env.cream`. Change them there if the site moves to the client's domain.
 
 ## Motion
 

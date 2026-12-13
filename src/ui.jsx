@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Check, ChevronDown, Moon, Sun } from 'lucide-react'
+import { Check, ChevronDown, Moon, Sun, Heart as HeartLine, HeartSolid } from './icon'
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useSpring } from 'framer-motion'
 import { img, photo } from './data'
 
@@ -9,7 +9,7 @@ export const soft = { type: 'spring', stiffness: 260, damping: 30 }
 export const fine = typeof matchMedia !== 'undefined' && matchMedia('(hover:hover) and (pointer:fine)').matches
 
 /* Logo: the store's AC monogram, traced from the original and set in the new palette */
-export function Mark({ className = 'h-9 w-10', dot = '#FF6B2C' }) {
+export function Mark({ className = 'h-9 w-10', dot }) {
   return (
     <svg viewBox="0 0 45 39" className={className} aria-hidden="true">
       <g fill="currentColor">
@@ -17,7 +17,7 @@ export function Mark({ className = 'h-9 w-10', dot = '#FF6B2C' }) {
         <path d="M0.8 28.7 H7.1 L3.9 31.3 Z" />
         <path d="M30.2 1 C21.6 5 16.9 11.6 16.9 19.3 C16.9 27.2 21.6 33.6 30.2 37.9 C27.5 31.6 26.7 25.4 26.7 19.3 C26.7 13 27.6 7 30.2 1 Z" />
       </g>
-      <circle cx="39.8" cy="5.3" r="4.1" fill={dot} />
+      <circle cx="39.8" cy="5.3" r="4.1" style={{ fill: dot || 'rgb(var(--accent))' }} />
     </svg>
   )
 }
@@ -128,15 +128,17 @@ export function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   )
 }
 
-/* 07 icon morph: heart outline to filled with a pop */
+/* 07 icon morph: heart outline swaps to a filled heart with a pop */
 export function Heart({ on, onClick, label, className = '' }) {
   return (
     <motion.button whileTap={{ scale: 0.8 }} transition={spring} onClick={onClick} aria-pressed={on} aria-label={label}
       className={`grid h-10 w-10 place-items-center rounded-full ${className}`}>
-      <motion.svg viewBox="0 0 24 24" className="h-5 w-5" animate={on ? { scale: [1, 1.35, 0.9, 1] } : { scale: 1 }} transition={{ duration: 0.45 }}>
-        <path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20Z"
-          strokeWidth="1.8" strokeLinejoin="round" className={`transition-[fill,stroke] duration-200 ${on ? 'fill-tang stroke-tang' : 'fill-transparent stroke-ink'}`} />
-      </motion.svg>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span key={on ? 'on' : 'off'} className={on ? 'text-tang' : 'text-ink'}
+          initial={{ scale: on ? 0.3 : 0.8, opacity: 0 }} animate={{ scale: on ? [1.35, 0.92, 1] : 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={{ duration: on ? 0.45 : 0.18 }}>
+          {on ? <HeartSolid size={19} /> : <HeartLine size={19} />}
+        </motion.span>
+      </AnimatePresence>
     </motion.button>
   )
 }
@@ -223,7 +225,7 @@ export function useTheme() {
   const [theme, setTheme] = useState(readTheme)
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#09130F' : '#0F3B2E')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', `rgb(${getComputedStyle(document.documentElement).getPropertyValue(theme === 'dark' ? '--paper' : '--brand').trim().split(' ').join(',')})`)
   }, [theme])
   const toggle = useCallback(e => {
     const next = theme === 'dark' ? 'light' : 'dark'

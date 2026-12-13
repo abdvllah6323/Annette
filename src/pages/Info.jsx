@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Heart as HeartIcon, MapPin, MessageCircle, Phone, Plus } from 'lucide-react'
+import { ArrowRight, Heart as HeartIcon, MapPin, MessageCircle, Phone, Plus } from '../icon'
 import { PRODUCTS, STORE, naira } from '../data'
 import { Btn, Crumb, Img, Mark, Reveal, spring } from '../ui'
 import { Grid } from '../components/Commerce'
@@ -67,7 +67,7 @@ export function Faq() {
         <div className="border-t border-line">
           {FAQS.map(([q, a], i) => (
             <div key={i} className="border-b border-line">
-              <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-xl">
+              <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-xl">
                 {q}
                 <motion.span animate={{ rotate: open === i ? 135 : 0 }} transition={spring} className={`grid h-8 w-8 flex-none place-items-center rounded-full transition-colors ${open === i ? 'bg-tang text-tang-ink' : 'bg-sunk'}`}><Plus size={16} /></motion.span>
               </button>
@@ -113,7 +113,7 @@ export function Contact() {
     if (!next.email && !/^\S+@\S+\.\S+$/.test(f.get('email'))) next.email = 'Enter a valid email address.'
     setErrs(next); setNote(Object.keys(next).length ? '' : 'Prototype: messages are not sent yet. Reach the store on WhatsApp for now.')
   }
-  const Info = ({ I, t, v, children }) => <div className="flex gap-4 p-6"><I size={22} strokeWidth={1.7} className="mt-1 flex-none text-tang" /><div><h4 className="text-[13px] font-semibold text-mint">{t}</h4><p className="font-serif text-xl">{v}</p>{children}</div></div>
+  const Info = ({ I, t, v, children }) => <div className="flex gap-4 p-6"><I size={22} strokeWidth={1.7} className="mt-1 flex-none text-tang" /><div><h4 className="text-[13px] font-semibold text-mint">{t}</h4><p className="font-display text-xl">{v}</p>{children}</div></div>
   return (
     <>
       <Head crumb="Contact" title="Talk to us" sub="Questions about a frame, an order or delivery? Send a message, call, or chat with us on WhatsApp." />

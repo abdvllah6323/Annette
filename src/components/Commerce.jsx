@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X } from 'lucide-react'
+import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X } from '../icon'
 import { COLORS, PRODUCTS, byId, colOf, naira } from '../data'
 import { Btn, Counter, Heart, Img, fine, spring } from '../ui'
 import { useStore } from '../store'
@@ -32,15 +32,15 @@ export function ProductCard({ p, priority }) {
         <span className="text-[13px] text-muted">{colOf(p.col).short}</span>
         <div className="mt-1.5 flex gap-1.5">{p.colors.map(c => <i key={c} title={COLORS[c].name} className="h-3 w-3 rounded-full border border-black/15 dark:border-white/30" style={{ background: COLORS[c].swatch }} />)}</div>
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <span className="font-serif text-lg tabular-nums sm:text-xl">{naira(p.price)}</span>
+          <span className="font-display text-lg tabular-nums sm:text-xl">{naira(p.price)}</span>
           <motion.button whileTap={{ scale: 0.88 }} transition={spring} onClick={quick} disabled={p.out} aria-label={p.out ? 'Out of stock' : `Add ${p.name} to cart`}
-            className={`flex h-10 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-[11px] text-sm font-semibold transition-[max-width,background-color] duration-500 ease-out sm:h-11 sm:px-3 ${done ? 'max-w-[150px] bg-tang text-tang-ink' : 'max-w-10 bg-forest text-sand hover:bg-tang hover:text-tang-ink sm:max-w-11 [@media(hover:hover)]:group-hover:max-w-[150px]'} disabled:bg-sunk2 disabled:text-muted`}>
+            className={`flex h-10 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-[11px] text-sm font-semibold transition-[max-width,background-color] duration-500 ease-out sm:h-11 sm:px-3 ${done ? 'max-w-10 bg-tang text-tang-ink sm:max-w-[150px]' : 'max-w-10 bg-forest text-sand hover:bg-tang hover:text-tang-ink sm:max-w-11 [@media(hover:hover)]:group-hover:max-w-[150px]'} disabled:bg-sunk2 disabled:text-muted`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={done ? 'c' : p.out ? 'x' : 'p'} initial={{ rotate: -90, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: 90, scale: 0.4, opacity: 0 }} transition={spring} className="flex-none">
                 {done ? <Check size={19} /> : p.out ? <X size={19} /> : <Plus size={19} />}
               </motion.span>
             </AnimatePresence>
-            <span className={`transition-opacity ${done ? 'opacity-100' : 'opacity-0 [@media(hover:hover)]:group-hover:opacity-100'}`}>{done ? 'Added' : 'Add to cart'}</span>
+            <span className={`hidden transition-opacity sm:inline ${done ? 'opacity-100' : 'opacity-0 [@media(hover:hover)]:group-hover:opacity-100'}`}>{done ? 'Added' : 'Add to cart'}</span>
           </motion.button>
         </div>
       </div>
@@ -67,12 +67,12 @@ export function CartDrawer() {
   const left = freeAt - total
   return (
     <Drawer show={panel === 'cart'} label="Cart" onClose={close}
-      head={<h3 className="font-serif text-2xl">Your cart {qty > 0 && <span className="font-sans text-sm text-muted">({qty} item{qty > 1 ? 's' : ''})</span>}</h3>}
+      head={<h3 className="font-display text-2xl">Your cart {qty > 0 && <span className="font-sans text-sm text-muted">({qty} item{qty > 1 ? 's' : ''})</span>}</h3>}
       foot={cart.length > 0 && (
         <div className="border-t border-line px-6 pb-[calc(18px+env(safe-area-inset-bottom))] pt-4">
           <p className="text-[13px] text-muted">{left > 0 ? <>Add <b className="text-ink">{naira(left)}</b> more for free delivery</> : <b className="text-ink">You get free delivery</b>}</p>
           <div className="mb-4 mt-2 h-1.5 overflow-hidden rounded-full bg-sunk2"><motion.i className="block h-full rounded-full bg-tang" animate={{ width: `${Math.min(100, (total / freeAt) * 100)}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} /></div>
-          <div className="mb-3.5 flex items-baseline justify-between"><span>Subtotal</span><Counter to={total} format={naira} duration={0.6} className="font-serif text-[26px] tabular-nums" /></div>
+          <div className="mb-3.5 flex items-baseline justify-between"><span>Subtotal</span><Counter to={total} format={naira} duration={0.6} className="font-display text-[26px] tabular-nums" /></div>
           <Btn variant="tang" className="w-full" onClick={() => toast('In the live build, checkout hands off to the Bumpa store')}>Checkout <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Btn>
         </div>
       )}>
@@ -92,7 +92,7 @@ export function CartDrawer() {
                       <Qty value={l.qty} onChange={v => v < 1 ? remove(i) : setQty(i, v)} small />
                     </div>
                     <div className="text-right">
-                      <p className="font-serif text-[17px] tabular-nums">{naira(p.price * l.qty)}</p>
+                      <p className="font-display text-[17px] tabular-nums">{naira(p.price * l.qty)}</p>
                       <motion.button onClick={() => remove(i)} aria-label={`Remove ${p.name} from cart`} title="Remove"
                         whileHover={{ rotate: [0, -14, 11, -6, 0] }} whileTap={{ scale: 0.82 }} transition={{ duration: 0.45 }}
                         className="ml-auto mt-1.5 grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-tang/10 hover:text-tang">
@@ -150,7 +150,7 @@ export function SearchOverlay() {
             <motion.div initial={{ y: -14 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} className="flex items-center gap-3 border-b-2 border-forest pb-2 dark:border-mint/50">
               <SearchIcon size={26} className="flex-none text-forest dark:text-mint" />
               <input ref={input} value={q} onChange={e => setQ(e.target.value)} type="search" placeholder="Search frames, sunnies…" aria-label="Search products"
-                className="min-w-0 flex-1 bg-transparent py-1.5 font-serif text-[26px] outline-none placeholder:text-muted/70 md:text-[40px]" />
+                className="min-w-0 flex-1 bg-transparent py-1.5 font-display text-[26px] outline-none placeholder:text-muted/70 md:text-[40px]" />
               <button onClick={() => setPanel(null)} aria-label="Close search" className="grid h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] dark:hover:bg-white/[.08]"><X size={22} /></button>
             </motion.div>
             <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">

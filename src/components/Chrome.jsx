@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Heart as HeartIcon, Search, ShoppingBag, User, X, ArrowRight, ChevronRight } from 'lucide-react'
+import { ChevronDown, Heart as HeartIcon, Search, ShoppingBag, User, X, ArrowRight, ChevronRight, WhatsAppIcon } from '../icon'
 import { COLS, colCount, STORE } from '../data'
 import { Mark, ThemeToggle, Wordmark, fine, spring } from '../ui'
 import { useStore } from '../store'
@@ -115,13 +115,13 @@ export function MenuDrawer() {
   const { panel, setPanel } = useStore()
   const [open, setOpen] = useState(false)
   const close = () => setPanel(null)
-  const Row = ({ href, children }) => <a href={href} onClick={close} className="flex items-center justify-between border-b border-line py-3.5 font-serif text-2xl">{children}<ChevronRight size={18} /></a>
+  const Row = ({ href, children }) => <a href={href} onClick={close} className="flex items-center justify-between border-b border-line py-3.5 font-display text-2xl">{children}<ChevronRight size={18} /></a>
   return (
     <Drawer show={panel === 'menu'} side="left" label="Menu" onClose={close}
       head={<a href="#home" onClick={close} className="flex items-center gap-3 text-forest dark:text-sand"><Mark className="h-7 w-8" /><Wordmark className="text-[11px] text-ink" /></a>}>
       <nav className="px-6">
         <Row href="#home">Home</Row><Row href="#shop">Shop all</Row>
-        <button onClick={() => setOpen(v => !v)} aria-expanded={open} className="flex w-full items-center justify-between border-b border-line py-3.5 text-left font-serif text-2xl">
+        <button onClick={() => setOpen(v => !v)} aria-expanded={open} className="flex w-full items-center justify-between border-b border-line py-3.5 text-left font-display text-2xl">
           Collections<motion.span animate={{ rotate: open ? 180 : 0 }} transition={spring}><ChevronDown size={18} /></motion.span>
         </button>
         <AnimatePresence initial={false}>
@@ -195,7 +195,7 @@ export function WhatsApp() {
       <span aria-hidden="true" className="wa-ring wa-ring-2 pointer-events-none absolute bottom-0 right-0 h-14 w-14 rounded-full bg-[#25D366] transition-opacity group-hover:opacity-0" />
     <motion.a href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" whileTap={{ scale: 0.92 }}
       className="relative flex h-14 max-w-14 items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full bg-[#25D366] px-4 text-sm font-semibold text-[#063B1E] shadow-lift transition-[max-width] duration-500 ease-out hover:max-w-[270px]">
-      <svg viewBox="0 0 24 24" className="wa-icon h-6 w-6 flex-none" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" /></svg>
+      <WhatsAppIcon size={26} className="wa-icon" />
       <span className="opacity-0 transition-opacity group-hover:opacity-100">Replies in about 10 minutes</span>
     </motion.a>
     </div>
@@ -221,7 +221,7 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-forest-line pt-5 text-[13px] text-mint">
           <span>© 2026 Annette Classics · Abuja, FCT · {STORE.phone}</span>
-          <span>Redesign concept · Photos from Unsplash</span>
+          <span>Redesign concept · Photos: <a className="underline hover:text-tang" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Icons: <a className="underline hover:text-tang" href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Uicons by Flaticon</a></span>
         </div>
       </div>
     </footer>

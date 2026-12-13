@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Glasses, Sun, Feather } from 'lucide-react'
+import { ArrowRight, Glasses, Sunglasses, Feather } from '../icon'
 import { COLS, PRODUCTS, colCount, naira } from '../data'
 import { Btn, Counter, Img, Reveal, Tabs, fine } from '../ui'
 import { Grid } from '../components/Commerce'
@@ -17,7 +17,7 @@ function Hero() {
         <div className="relative flex min-h-[640px] flex-col justify-end p-3 sm:p-6 md:min-h-[min(680px,82vh)] md:justify-center md:p-10 lg:p-14">
           <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
             className="glass-ink max-w-[560px] rounded-[22px] p-5 text-cream sm:p-8 md:p-10">
-            <h1 className="text-[36px] sm:text-5xl lg:text-[64px]">Premium everyday <em className="text-tang">eyewear</em>.</h1>
+            <h1 className="text-[34px] sm:text-5xl lg:text-[60px]">Premium everyday <span className="text-tang">eyewear.</span></h1>
             <p className="mt-3 max-w-[42ch] text-[15px] text-white/85 sm:mt-4 sm:text-[17px]">Sunglasses, clear and anti-bluelight frames, delivered next day across Abuja and nationwide in a few days.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
               <Btn href="#shop" variant="tang" magnetic>Start shopping <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Btn>
@@ -25,9 +25,9 @@ function Hero() {
               <a href="#arrivals" className="border-b-[1.5px] border-current pb-0.5 text-[15px] font-semibold sm:hidden">See what's new</a>
             </div>
             <dl className="mt-8 hidden grid-cols-3 sm:grid gap-4 border-t border-white/20 pt-5 text-[13px] text-white/75">
-              <div className="flex flex-col-reverse"><dt>Frames from</dt><dd className="font-serif text-xl text-cream sm:text-2xl">{naira(minPrice)}</dd></div>
-              <div className="flex flex-col-reverse"><dt>Styles in store</dt><dd className="font-serif text-xl text-cream sm:text-2xl">{PRODUCTS.length}+</dd></div>
-              <div className="flex flex-col-reverse"><dt>Collections</dt><dd className="font-serif text-xl text-cream sm:text-2xl">{COLS.length}</dd></div>
+              <div className="flex flex-col-reverse"><dt>Frames from</dt><dd className="font-display text-xl text-cream sm:text-2xl">{naira(minPrice)}</dd></div>
+              <div className="flex flex-col-reverse"><dt>Styles in store</dt><dd className="font-display text-xl text-cream sm:text-2xl">{PRODUCTS.length}+</dd></div>
+              <div className="flex flex-col-reverse"><dt>Collections</dt><dd className="font-display text-xl text-cream sm:text-2xl">{COLS.length}</dd></div>
             </dl>
           </motion.div>
         </div>
@@ -40,7 +40,7 @@ function Hero() {
           [<><Counter to={10} onView /> min</>, 'Typical WhatsApp reply']
         ].map(([n, l], i) => (
           <div key={i} className={`px-5 py-5 sm:px-6 ${i % 2 ? 'border-l border-forest-line' : ''} ${i > 1 ? 'border-t border-forest-line lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
-            <b className="block font-serif text-2xl font-medium tabular-nums sm:text-[30px]">{n}</b>
+            <b className="block font-display text-2xl font-medium tabular-nums sm:text-[30px]">{n}</b>
             <span className="text-[13px] text-mint">{l}</span>
           </div>
         ))}
@@ -68,10 +68,10 @@ function Collections() {
               <Img k={`col-${c.id}`} sizes="(max-width: 1024px) 64vw, 520px" className="absolute inset-0" imgClass="transition-transform duration-[1.2s] group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/10 to-transparent" />
               <div className={`glass-dark absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3 rounded-2xl p-3.5 transition-opacity duration-300 ${open ? 'opacity-100' : 'lg:opacity-0'}`}>
-                <div className="min-w-0"><b className="block truncate font-serif text-xl font-medium">{c.short}</b><span className="text-[13px] text-mint">{colCount(c.id) ? `${colCount(c.id)} style${colCount(c.id) > 1 ? 's' : ''}` : 'Coming soon'}</span></div>
+                <div className="min-w-0"><b className="block truncate font-display text-xl font-medium">{c.short}</b><span className="text-[13px] text-mint">{colCount(c.id) ? `${colCount(c.id)} style${colCount(c.id) > 1 ? 's' : ''}` : 'Coming soon'}</span></div>
                 <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-tang text-tang-ink transition-transform duration-300 group-hover:-rotate-45"><ArrowRight size={18} /></span>
               </div>
-              <span className={`absolute bottom-5 left-1/2 hidden -translate-x-1/2 whitespace-nowrap font-serif text-lg [writing-mode:vertical-rl] [transform:translateX(-50%)_rotate(180deg)] transition-opacity duration-300 lg:block ${open ? 'opacity-0' : 'opacity-100'}`}>{c.short}</span>
+              <span className={`absolute bottom-5 left-1/2 hidden -translate-x-1/2 whitespace-nowrap font-display text-lg [writing-mode:vertical-rl] [transform:translateX(-50%)_rotate(180deg)] transition-opacity duration-300 lg:block ${open ? 'opacity-0' : 'opacity-100'}`}>{c.short}</span>
             </motion.a>
           )
         })}
@@ -116,7 +116,7 @@ function Band() {
         </Reveal>
         <Reveal className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-[28px] border border-forest-line bg-forest-line md:grid-cols-3">
           {[[Glasses, 'A shape for every face', 'Square, round, oval, cateye, aviator and rimless styles.'],
-            [Sun, 'Sun or screen', 'Tinted sunglasses, plus clear and anti-bluelight frames for everyday wear.'],
+            [Sunglasses, 'Sun or screen', 'Tinted sunglasses, plus clear and anti-bluelight frames for everyday wear.'],
             [Feather, 'Premium and titanium', 'Lightweight titanium frames and a premium line for something special.']].map(([I, h, p]) => (
             <div key={h} className="bg-forest p-7"><I size={30} strokeWidth={1.6} className="text-tang" /><h3 className="mb-1.5 mt-4 text-xl">{h}</h3><p className="text-sm text-mint">{p}</p></div>
           ))}

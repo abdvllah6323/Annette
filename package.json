@@ -5,18 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --mode cream",
+    "dev:cream": "vite --mode cream",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@flaticon/flaticon-uicons": "^3.3.1",
     "framer-motion": "11.11.17",
-    "lucide-react": "0.460.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
+    "@fontsource/archivo": "^5.1.0",
     "@fontsource/bodoni-moda": "^5.1.0",
     "@fontsource/jost": "^5.1.0",
+    "@fontsource/syne": "^5.1.0",
     "@vitejs/plugin-react": "4.3.4",
     "autoprefixer": "10.4.20",
     "postcss": "8.4.49",

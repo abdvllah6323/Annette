@@ -1,29 +1,51 @@
+/* Palette variables sit outside @layer so Tailwind never strips the build-time palette class */
+/* Palette A: forest, sand, tangerine */
+:root {
+  color-scheme: light;
+  --brand: 15 59 46; --brand-2: 22 74 58; --brand-3: 31 74 59; --brand-line: 46 90 75;
+  --accent: 255 107 44; --accent-hover: 255 130 75; --accent-ink: 42 15 2;
+  --on-brand: 243 237 227; --soft: 207 224 214; --cream: 251 248 243;
+  --paper: 251 248 243; --card: 255 255 255; --sunk: 243 237 227; --sunk2: 232 222 205;
+  --ink: 19 32 26; --muted: 85 98 91; --line: 216 205 187;
+  --glass: 255 255 255; --glass-a: .55; --edge-a: .4;
+}
+.dark {
+  color-scheme: dark;
+  --paper: 9 19 15; --card: 17 30 25; --sunk: 21 36 30; --sunk2: 30 48 40;
+  --ink: 238 232 221; --muted: 160 176 167; --line: 42 60 52;
+  --glass: 22 38 32; --glass-a: .6; --edge-a: .1;
+}
+/* Palette B: cream, black, burnt orange (burnt orange only for buttons and accents) */
+:root.p-cream {
+  --brand: 20 18 17; --brand-2: 31 28 26; --brand-3: 38 34 32; --brand-line: 58 53 50;
+  --accent: 184 74 18; --accent-hover: 163 65 15; --accent-ink: 255 247 236;
+  --on-brand: 245 238 226; --soft: 191 181 166; --cream: 255 250 242;
+  --paper: 245 238 226; --card: 255 251 245; --sunk: 236 227 211; --sunk2: 224 212 191;
+  --ink: 21 19 17; --muted: 110 101 90; --line: 217 204 182;
+}
+:root.p-cream.dark {
+  --brand: 26 23 21; --brand-2: 36 32 30; --brand-3: 44 40 37; --brand-line: 62 56 52;
+  --accent: 200 86 26; --accent-hover: 214 100 40; --accent-ink: 255 247 236;
+  --paper: 13 12 11; --card: 24 22 20; --sunk: 31 28 26; --sunk2: 41 37 34;
+  --ink: 242 235 223; --muted: 168 159 147; --line: 58 53 50;
+  --glass: 30 27 25;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: light;
-    --paper: 251 248 243; --card: 255 255 255; --sunk: 243 237 227; --sunk2: 232 222 205;
-    --ink: 19 32 26; --muted: 85 98 91; --line: 216 205 187;
-    --glass: 255 255 255; --glass-a: .55; --edge-a: .4;
-  }
-  .dark {
-    color-scheme: dark;
-    --paper: 9 19 15; --card: 17 30 25; --sunk: 21 36 30; --sunk2: 30 48 40;
-    --ink: 238 232 221; --muted: 160 176 167; --line: 42 60 52;
-    --glass: 22 38 32; --glass-a: .6; --edge-a: .1;
-  }
   .dark img { filter: brightness(.92) contrast(1.02); }
   html { scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
   body { overflow-x: clip; }
-  h1, h2, h3 { font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 1.04; font-optical-sizing: auto; }
+  h1, h2, h3 { font-family: Syne, Jost, system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
   body { font-size: 16.5px; }
-  :focus-visible { outline: 2px solid #FF6B2C; outline-offset: 3px; border-radius: 8px; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 8px; }
   button { -webkit-tap-highlight-color: transparent; }
 }
 @layer components {
+  .font-display { font-weight: 600; letter-spacing: -0.025em; }
   .wrap { @apply mx-auto w-full max-w-wrap px-4 sm:px-6 lg:px-8; }
   .glass {
     @apply shadow-glass backdrop-blur-xl backdrop-saturate-150;
@@ -39,7 +61,7 @@
   .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
 }
 .spot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,107,44,.16), transparent 65%); }
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / .16), transparent 65%); }
 @media (hover: hover) and (pointer: fine) { .spot:hover::before { opacity: 1; } }
 
 /* WhatsApp: two staggered rings pulse outward, and the icon gives a small nudge */

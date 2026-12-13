@@ -1,6 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Star, Truck } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Star, Truck } from '../icon'
 import { COLORS, PRODUCTS, STORE, byId, colOf, naira } from '../data'
 import { Btn, Crumb, Heart, Img, Tabs, spring } from '../ui'
 import { Grid, Qty } from '../components/Commerce'
@@ -35,11 +35,11 @@ function Gallery({ p }) {
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between">
-        <div className="flex gap-2">
+        <div className="flex gap-1.5 sm:gap-2">
           {shots.map((t, j) => (
             <motion.button key={j} whileTap={{ scale: 0.9 }} onClick={() => go(j)} aria-label={`Image ${j + 1}`} aria-current={j === i}
               className={`overflow-hidden rounded-xl border-2 transition-colors ${j === i ? 'border-forest dark:border-sand' : 'border-transparent'}`}>
-              <Img k={t.k} sizes="72px" pos={t.pos} className="h-14 w-[68px]" imgClass={t.zoom ? 'scale-[1.7]' : ''} />
+              <Img k={t.k} sizes="72px" pos={t.pos} className="h-12 w-14 sm:h-14 sm:w-[68px]" imgClass={t.zoom ? 'scale-[1.7]' : ''} />
             </motion.button>
           ))}
         </div>
@@ -76,7 +76,7 @@ export default function Product({ id }) {
             <h1 className="text-[32px] lg:text-[44px]">{p.name}</h1>
             <Heart on={wish.has(p.id)} onClick={() => toggleWish(p.id)} label={`Save ${p.name}`} className="glass flex-none" />
           </div>
-          <p className="mt-2.5 font-serif text-[30px] tabular-nums">{naira(p.price)}</p>
+          <p className="mt-2.5 font-display text-[30px] tabular-nums">{naira(p.price)}</p>
           <div className="mt-2.5 flex items-center gap-2 text-sm text-muted"><span className="flex text-line">{[0, 1, 2, 3, 4].map(n => <Star key={n} size={16} />)}</span>No reviews yet</div>
           <p className="mt-3.5 inline-flex items-center gap-2 text-sm font-medium">
             <i className={`h-2 w-2 rounded-full ${p.out ? 'bg-line' : 'bg-[#2E9E6B] shadow-[0_0_0_4px_rgba(46,158,107,.18)]'}`} />{p.out ? 'Out of stock' : 'In stock'}
