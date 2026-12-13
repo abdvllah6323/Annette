@@ -75,7 +75,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <StoreProvider>
-        <a href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-tang focus:px-4 focus:py-2">Skip to content</a>
+        <a href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2">Skip to content</a>
         <Header route={r.name} />
         <main id="main" tabIndex={-1} className="min-h-[60vh] overflow-x-clip">
           <AnimatePresence mode="wait" initial={false} custom={dir}>

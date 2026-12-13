@@ -6,10 +6,10 @@ export default {
     extend: {
       colors: {
         // every colour is a CSS variable, so the two palettes (and dark mode) share one codebase
-        forest: { DEFAULT: 'rgb(var(--brand) / <alpha-value>)', 2: 'rgb(var(--brand-2) / <alpha-value>)', 3: 'rgb(var(--brand-3) / <alpha-value>)', line: 'rgb(var(--brand-line) / <alpha-value>)' },
-        tang: { DEFAULT: 'rgb(var(--accent) / <alpha-value>)', hover: 'rgb(var(--accent-hover) / <alpha-value>)', ink: 'rgb(var(--accent-ink) / <alpha-value>)' },
-        sand: 'rgb(var(--on-brand) / <alpha-value>)',
-        mint: 'rgb(var(--soft) / <alpha-value>)',
+        brand: { DEFAULT: 'rgb(var(--brand) / <alpha-value>)', 2: 'rgb(var(--brand-2) / <alpha-value>)', 3: 'rgb(var(--brand-3) / <alpha-value>)', line: 'rgb(var(--brand-line) / <alpha-value>)' },
+        accent: { DEFAULT: 'rgb(var(--accent) / <alpha-value>)', hover: 'rgb(var(--accent-hover) / <alpha-value>)', ink: 'rgb(var(--accent-ink) / <alpha-value>)' },
+        onbrand: 'rgb(var(--onbrand) / <alpha-value>)',
+        soft: 'rgb(var(--soft) / <alpha-value>)',
         cream: 'rgb(var(--cream) / <alpha-value>)',
         paper: 'rgb(var(--paper) / <alpha-value>)',
         card: 'rgb(var(--card) / <alpha-value>)',

@@ -32,9 +32,9 @@ export default function Shop({ kind, colId }) {
     <>
       {col ? (
         <section className="wrap pt-6">
-          <div className="relative overflow-hidden rounded-[28px] bg-forest">
+          <div className="relative overflow-hidden rounded-[28px] bg-brand">
             <Img k={`col-${col.id}`} eager sizes="(max-width: 1240px) 100vw, 1240px" className="absolute inset-0" pos="50% 26%" />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/20 to-transparent sm:bg-gradient-to-r sm:from-forest/80 sm:via-forest/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand/85 via-brand/20 to-transparent sm:bg-gradient-to-r sm:from-brand/80 sm:via-brand/30" />
             <div className="relative flex min-h-[420px] items-end p-3 sm:min-h-[380px] sm:p-8">
               <div className="glass-ink max-w-xl rounded-[22px] p-5 text-cream sm:p-6">
                 <Crumb light items={[['Shop', '#shop'], [col.short]]} />

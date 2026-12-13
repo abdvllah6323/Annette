@@ -40,6 +40,3 @@ export const Feather = make('feather')
 export const Star = make('star')
 export const WhatsAppIcon = make('whatsapp')
 
-// The cream version drops the arrow after button labels (cleaner); the forest version keeps it for now.
-export const CREAM = import.meta.env.VITE_PALETTE === 'cream'
-export const BtnArrow = () => (CREAM ? null : <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />)

@@ -57,12 +57,12 @@ export function Img({ k, sizes = '(max-width: 768px) 100vw, 50vw', className = '
 }
 
 /* 01 button press + 05 magnetic */
-export function Btn({ href, variant = 'forest', magnetic = false, className = '', children, ...rest }) {
+export function Btn({ href, variant = 'brand', magnetic = false, className = '', children, ...rest }) {
   const styles = {
-    forest: 'bg-forest text-sand hover:bg-forest-2',
-    tang: 'bg-tang text-tang-ink hover:bg-tang-hover',
+    brand: 'bg-brand text-onbrand hover:bg-brand-2',
+    accent: 'bg-accent text-accent-ink hover:bg-accent-hover',
     line: 'border-[1.5px] border-current hover:bg-ink hover:text-paper hover:border-ink',
-    lineLight: 'border-[1.5px] border-sand/70 text-sand hover:bg-sand hover:text-forest',
+    lineLight: 'border-[1.5px] border-onbrand/70 text-onbrand hover:bg-onbrand hover:text-brand',
     glass: 'glass text-ink hover:bg-card/75'
   }
   const cls = `group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-45 ${styles[variant]} ${className}`
@@ -94,8 +94,8 @@ export function Tabs({ items, value, onChange, dark = false, label }) {
         const on = v === value
         return (
           <button key={v} role="tab" aria-selected={on} onClick={() => onChange(v)}
-            className={`relative min-h-[40px] whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${on ? (dark ? 'text-tang-ink' : 'text-sand') : dark ? 'text-sand' : 'text-ink'}`}>
-            {on && <motion.span layoutId={id} transition={{ type: 'spring', stiffness: 380, damping: 30 }} className={`absolute inset-0 rounded-full ${dark ? 'bg-tang' : 'bg-forest'}`} />}
+            className={`relative min-h-[40px] whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${on ? (dark ? 'text-accent-ink' : 'text-onbrand') : dark ? 'text-onbrand' : 'text-ink'}`}>
+            {on && <motion.span layoutId={id} transition={{ type: 'spring', stiffness: 380, damping: 30 }} className={`absolute inset-0 rounded-full ${dark ? 'bg-accent' : 'bg-brand'}`} />}
             <span className="relative">{l}</span>
           </button>
         )
@@ -134,7 +134,7 @@ export function Heart({ on, onClick, label, className = '' }) {
     <motion.button whileTap={{ scale: 0.8 }} transition={spring} onClick={onClick} aria-pressed={on} aria-label={label}
       className={`grid h-10 w-10 place-items-center rounded-full ${className}`}>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span key={on ? 'on' : 'off'} className={on ? 'text-tang' : 'text-ink'}
+        <motion.span key={on ? 'on' : 'off'} className={on ? 'text-accent' : 'text-ink'}
           initial={{ scale: on ? 0.3 : 0.8, opacity: 0 }} animate={{ scale: on ? [1.35, 0.92, 1] : 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={{ duration: on ? 0.45 : 0.18 }}>
           {on ? <HeartSolid size={19} /> : <HeartLine size={19} />}
         </motion.span>
@@ -181,7 +181,7 @@ export function Select({ value, options, onChange, label, className = '' }) {
     <div ref={root} className={`relative ${className}`}>
       <motion.button type="button" whileTap={{ scale: 0.96 }} aria-haspopup="listbox" aria-expanded={open} aria-label={`${label}: ${cur[1]}`}
         onClick={() => setOpen(v => !v)} onKeyDown={e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true) } }}
-        className={`flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] bg-card pl-4 pr-3 text-[15px] transition-colors ${open ? 'border-forest dark:border-mint/60' : 'border-line hover:border-forest dark:hover:border-mint/60'}`}>
+        className={`flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] bg-card pl-4 pr-3 text-[15px] transition-colors ${open ? 'border-brand dark:border-soft/60' : 'border-line hover:border-brand dark:hover:border-soft/60'}`}>
         <span className="text-muted">{label}:</span>
         <span className="relative overflow-hidden font-medium">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -200,10 +200,10 @@ export function Select({ value, options, onChange, label, className = '' }) {
               <li key={v} id={`${id}-${i}`} role="option" aria-selected={v === value}
                 onPointerEnter={() => setHi(i)} onClick={() => pick(i)}
                 className="relative flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 text-[15px]">
-                {hi === i && <motion.span layoutId={`${id}-hl`} className="absolute inset-0 rounded-xl bg-forest/[.08] dark:bg-white/[.07]" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+                {hi === i && <motion.span layoutId={`${id}-hl`} className="absolute inset-0 rounded-xl bg-brand/[.08] dark:bg-white/[.07]" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
                 <span className={`relative ${v === value ? 'font-semibold' : ''}`}>{l}</span>
                 <AnimatePresence>
-                  {v === value && <motion.span className="relative text-tang" initial={{ scale: 0, rotate: -45 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={spring}><Check size={17} strokeWidth={2.4} /></motion.span>}
+                  {v === value && <motion.span className="relative text-accent" initial={{ scale: 0, rotate: -45 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={spring}><Check size={17} strokeWidth={2.4} /></motion.span>}
                 </AnimatePresence>
               </li>
             ))}
@@ -250,7 +250,7 @@ export function ThemeToggle({ className = '' }) {
   const dark = theme === 'dark'
   return (
     <motion.button whileTap={{ scale: 0.86 }} transition={spring} onClick={toggle} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`relative grid h-11 w-11 place-items-center overflow-hidden rounded-full transition-colors [@media(hover:hover)]:hover:bg-forest/[.07] dark:[@media(hover:hover)]:hover:bg-white/[.08] ${className}`}>
+      className={`relative grid h-11 w-11 place-items-center overflow-hidden rounded-full transition-colors [@media(hover:hover)]:hover:bg-brand/[.07] dark:[@media(hover:hover)]:hover:bg-white/[.08] ${className}`}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span key={theme} initial={{ y: dark ? 18 : -18, rotate: -90, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1 }} exit={{ y: dark ? -18 : 18, rotate: 90, opacity: 0 }} transition={spring}>
           {dark ? <Sun size={21} strokeWidth={1.8} /> : <Moon size={20} strokeWidth={1.8} />}

@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --mode cream",
-    "dev:cream": "vite --mode cream",
+    "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {

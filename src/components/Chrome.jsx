@@ -6,15 +6,15 @@ import { Mark, ThemeToggle, Wordmark, fine, spring } from '../ui'
 import { useStore } from '../store'
 
 const NOTES = [
-  <>Next-day delivery within <b className="font-semibold text-tang">Abuja</b></>,
+  <>Next-day delivery within <b className="font-semibold text-accent">Abuja</b></>,
   <>Interstate delivery in 3 to 7 business days after dispatch</>,
-  <>Free delivery on orders of <b className="font-semibold text-tang">₦100,000</b> and above</>
+  <>Free delivery on orders of <b className="font-semibold text-accent">₦100,000</b> and above</>
 ]
 function Announce() {
   const [i, setI] = useState(0)
   useEffect(() => { const t = setInterval(() => setI(n => (n + 1) % NOTES.length), 3800); return () => clearInterval(t) }, [])
   return (
-    <div className="relative h-[38px] overflow-hidden bg-forest text-[13px] text-sand" role="region" aria-label="Store announcements">
+    <div className="relative h-[38px] overflow-hidden bg-brand text-[13px] text-onbrand" role="region" aria-label="Store announcements">
       <AnimatePresence initial={false}>
         <motion.p key={i} initial={{ y: 38, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -38, opacity: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 flex items-center justify-center px-4 text-center"><span>{NOTES[i]}</span></motion.p>
@@ -28,7 +28,7 @@ function Badge({ n }) {
     <AnimatePresence>
       {n > 0 && (
         <motion.span key="b" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}
-          className="absolute right-0.5 top-1 grid h-[19px] min-w-[19px] place-items-center rounded-full bg-tang px-1 text-[11px] font-bold text-tang-ink">
+          className="absolute right-0.5 top-1 grid h-[19px] min-w-[19px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-accent-ink">
           <motion.span key={n} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={spring}>{n}</motion.span>
         </motion.span>
       )}
@@ -37,7 +37,7 @@ function Badge({ n }) {
 }
 
 const IconBtn = ({ children, className = '', ...p }) => (
-  <motion.button whileTap={{ scale: 0.86 }} transition={spring} className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-forest/[.07] dark:hover:bg-white/[.08] ${className}`} {...p}>{children}</motion.button>
+  <motion.button whileTap={{ scale: 0.86 }} transition={spring} className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-brand/[.07] dark:hover:bg-white/[.08] ${className}`} {...p}>{children}</motion.button>
 )
 
 /* 07 menu to close morph */
@@ -58,7 +58,7 @@ export function Header({ route }) {
   const [drop, setDrop] = useState(false)
   useEffect(() => { const f = () => setScrolled(scrollY > 8); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
   useEffect(() => setDd(false), [route])
-  const navCls = on => `rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors ${on ? 'bg-forest text-sand' : 'hover:bg-forest/[.07] dark:hover:bg-white/[.08]'}`
+  const navCls = on => `rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors ${on ? 'bg-brand text-onbrand' : 'hover:bg-brand/[.07] dark:hover:bg-white/[.08]'}`
   return (
     <>
       <Announce />
@@ -87,18 +87,18 @@ export function Header({ route }) {
             </div>
             <a href="#about" className={`${navCls(route === 'about')} hidden lg:block`}>About</a>
           </div>
-          <a href="#home" className="flex flex-col items-center gap-1 text-forest dark:text-sand" aria-label="Annette Classics home">
+          <a href="#home" className="flex flex-col items-center gap-1 text-brand dark:text-onbrand" aria-label="Annette Classics home">
             <Mark className="h-[26px] w-[30px] lg:h-[30px] lg:w-[35px]" />
             <Wordmark className="text-[10px] text-ink lg:text-[11px]" />
           </a>
           <div className="flex items-center justify-end gap-0.5">
             <ThemeToggle />
             <IconBtn className="hidden lg:grid" aria-label="Search" onClick={() => setPanel('search')}><Search size={21} strokeWidth={1.8} /></IconBtn>
-            <a href="#account" aria-label="Account" className="hidden h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] dark:hover:bg-white/[.08] lg:grid"><User size={21} strokeWidth={1.8} /></a>
-            <a href="#wishlist" aria-label="Wishlist" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] dark:hover:bg-white/[.08] lg:grid"><HeartIcon size={21} strokeWidth={1.8} /><Badge n={wish.size} /></a>
+            <a href="#account" aria-label="Account" className="hidden h-11 w-11 place-items-center rounded-full hover:bg-brand/[.07] dark:hover:bg-white/[.08] lg:grid"><User size={21} strokeWidth={1.8} /></a>
+            <a href="#wishlist" aria-label="Wishlist" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-brand/[.07] dark:hover:bg-white/[.08] lg:grid"><HeartIcon size={21} strokeWidth={1.8} /><Badge n={wish.size} /></a>
             {/* 11 drop target for dragged products */}
             <motion.button whileTap={{ scale: 0.86 }} animate={{ scale: drop ? 1.18 : 1 }} transition={spring} aria-label="Open cart"
-              className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors ${drop ? 'bg-tang text-tang-ink' : 'hover:bg-forest/[.07] dark:hover:bg-white/[.08]'}`}
+              className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors ${drop ? 'bg-accent text-accent-ink' : 'hover:bg-brand/[.07] dark:hover:bg-white/[.08]'}`}
               onClick={() => setPanel(panel === 'cart' ? null : 'cart')}
               onDragOver={e => { e.preventDefault(); setDrop(true) }} onDragLeave={() => setDrop(false)}
               onDrop={e => { e.preventDefault(); setDrop(false); const id = e.dataTransfer.getData('text/plain'); if (id) { add(id); toast('Added to cart') } }}>
@@ -118,7 +118,7 @@ export function MenuDrawer() {
   const Row = ({ href, children }) => <a href={href} onClick={close} className="flex items-center justify-between border-b border-line py-3.5 font-display text-2xl">{children}<ChevronRight size={18} /></a>
   return (
     <Drawer show={panel === 'menu'} side="left" label="Menu" onClose={close}
-      head={<a href="#home" onClick={close} className="flex items-center gap-3 text-forest dark:text-sand"><Mark className="h-7 w-8" /><Wordmark className="text-[11px] text-ink" /></a>}>
+      head={<a href="#home" onClick={close} className="flex items-center gap-3 text-brand dark:text-onbrand"><Mark className="h-7 w-8" /><Wordmark className="text-[11px] text-ink" /></a>}>
       <nav className="px-6">
         <Row href="#home">Home</Row><Row href="#shop">Shop all</Row>
         <button onClick={() => setOpen(v => !v)} aria-expanded={open} className="flex w-full items-center justify-between border-b border-line py-3.5 text-left font-display text-2xl">
@@ -148,7 +148,7 @@ export function Drawer({ show, side = 'right', label, head, children, foot, onCl
     <AnimatePresence>
       {show && (
         <>
-          <motion.div key="s" className="fixed inset-0 z-[60] bg-forest/30 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div key="s" className="fixed inset-0 z-[60] bg-brand/30 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.aside key="d" ref={ref} aria-label={label} role="dialog" aria-modal="true"
             initial={{ x: off }} animate={{ x: 0 }} exit={{ x: off }} transition={{ type: 'spring', stiffness: 320, damping: 34 }}
             className={`fixed bottom-0 top-0 z-[61] flex w-[min(440px,100vw)] flex-col border-white/50 dark:border-white/[.06] bg-paper/85 shadow-[0_0_60px_-20px_rgba(0,0,0,.35)] backdrop-blur-2xl backdrop-saturate-150 ${side === 'right' ? 'right-0 border-l' : 'left-0 border-r'}`}>
@@ -176,8 +176,8 @@ export function Toasts() {
             <span>{t.msg}</span>
             {t.undo && (
               <>
-                <motion.button whileTap={{ scale: 0.9 }} onClick={() => { t.undo(); dismiss(t.id) }} className="min-h-[36px] rounded-full bg-tang px-4 font-bold text-tang-ink">Undo</motion.button>
-                <motion.i className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-tang" initial={{ scaleX: 1 }} animate={{ scaleX: 0 }} transition={{ duration: 5, ease: 'linear' }} />
+                <motion.button whileTap={{ scale: 0.9 }} onClick={() => { t.undo(); dismiss(t.id) }} className="min-h-[36px] rounded-full bg-accent px-4 font-bold text-accent-ink">Undo</motion.button>
+                <motion.i className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-accent" initial={{ scaleX: 1 }} animate={{ scaleX: 0 }} transition={{ duration: 5, ease: 'linear' }} />
               </>
             )}
           </motion.div>
@@ -204,24 +204,24 @@ export function WhatsApp() {
 
 export function Footer() {
   const Col = ({ t, links }) => (
-    <div><h4 className="mb-3.5 text-[13px] font-semibold text-mint">{t}</h4>
-      {links.map(([l, h]) => <a key={l} href={h} className="block py-1.5 text-[15px] transition-[color,transform] duration-300 hover:translate-x-1 hover:text-tang">{l}</a>)}</div>
+    <div><h4 className="mb-3.5 text-[13px] font-semibold text-soft">{t}</h4>
+      {links.map(([l, h]) => <a key={l} href={h} className="block py-1.5 text-[15px] transition-[color,transform] duration-300 hover:translate-x-1 hover:text-accent">{l}</a>)}</div>
   )
   return (
-    <footer className="mt-20 bg-forest pb-7 pt-14 text-sand lg:mt-28">
+    <footer className="mt-20 bg-brand pb-7 pt-14 text-onbrand lg:mt-28">
       <div className="wrap">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            <a href="#home" className="inline-flex flex-col items-start gap-2 text-sand"><Mark className="h-10 w-[46px]" /><Wordmark className="text-[12px]" /></a>
-            <p className="mt-3.5 max-w-[32ch] text-sm text-mint">Premium everyday eyewear from Abuja. Sunglasses, clear and anti-bluelight frames, delivered nationwide.</p>
+            <a href="#home" className="inline-flex flex-col items-start gap-2 text-onbrand"><Mark className="h-10 w-[46px]" /><Wordmark className="text-[12px]" /></a>
+            <p className="mt-3.5 max-w-[32ch] text-sm text-soft">Premium everyday eyewear from Abuja. Sunglasses, clear and anti-bluelight frames, delivered nationwide.</p>
           </div>
           <Col t="Information" links={[['About us', '#about'], ['Shop all', '#shop'], ['Just arrived', '#arrivals']]} />
           <Col t="Help" links={[['FAQs', '#faq'], ['Return policy', '#returns'], ['Contact us', '#contact']]} />
           <Col t="Account" links={[['My account', '#account'], ['My wishlist', '#wishlist'], ['My orders', '#account']]} />
         </div>
-        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-forest-line pt-5 text-[13px] text-mint">
+        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-brand-line pt-5 text-[13px] text-soft">
           <span>© 2026 Annette Classics · Abuja, FCT · {STORE.phone}</span>
-          <span>Redesign concept · Photos: <a className="underline hover:text-tang" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Icons: <a className="underline hover:text-tang" href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Uicons by Flaticon</a></span>
+          <span>Redesign concept · Photos: <a className="underline hover:text-accent" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> · Icons: <a className="underline hover:text-accent" href="https://www.flaticon.com/uicons" target="_blank" rel="noopener">Uicons by Flaticon</a></span>
         </div>
       </div>
     </footer>

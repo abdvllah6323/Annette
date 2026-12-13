@@ -1,6 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Star, Truck, BtnArrow } from '../icon'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Star, Truck } from '../icon'
 import { COLORS, PRODUCTS, STORE, byId, colOf, naira } from '../data'
 import { Btn, Crumb, Heart, Img, Tabs, spring } from '../ui'
 import { Grid, Qty } from '../components/Commerce'
@@ -31,21 +31,21 @@ function Gallery({ p }) {
           </motion.div>
         </AnimatePresence>
         <div className="glass absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full px-2.5 py-2">
-          {shots.map((_, j) => <motion.i key={j} animate={{ width: j === i ? 20 : 7 }} transition={spring} className={`block h-[7px] rounded-full transition-colors ${j === i ? 'bg-forest dark:bg-sand' : 'bg-ink/30'}`} />)}
+          {shots.map((_, j) => <motion.i key={j} animate={{ width: j === i ? 20 : 7 }} transition={spring} className={`block h-[7px] rounded-full transition-colors ${j === i ? 'bg-brand dark:bg-onbrand' : 'bg-ink/30'}`} />)}
         </div>
       </div>
       <div className="mt-3 flex items-center justify-between">
         <div className="flex gap-1.5 sm:gap-2">
           {shots.map((t, j) => (
             <motion.button key={j} whileTap={{ scale: 0.9 }} onClick={() => go(j)} aria-label={`Image ${j + 1}`} aria-current={j === i}
-              className={`overflow-hidden rounded-xl border-2 transition-colors ${j === i ? 'border-forest dark:border-sand' : 'border-transparent'}`}>
+              className={`overflow-hidden rounded-xl border-2 transition-colors ${j === i ? 'border-brand dark:border-onbrand' : 'border-transparent'}`}>
               <Img k={t.k} sizes="72px" pos={t.pos} className="h-12 w-14 sm:h-14 sm:w-[68px]" imgClass={t.zoom ? 'scale-[1.7]' : ''} />
             </motion.button>
           ))}
         </div>
         <div className="flex gap-1.5">
           {[[-1, ChevronLeft, 'Previous image'], [1, ChevronRight, 'Next image']].map(([d, I, l]) => (
-            <motion.button key={d} whileTap={{ scale: 0.86 }} onClick={() => go(i + d)} aria-label={l} className="grid grid-cols-1 h-11 w-11 place-items-center rounded-full border-[1.5px] border-line hover:bg-forest/[.07] dark:hover:bg-white/[.08]"><I size={20} /></motion.button>
+            <motion.button key={d} whileTap={{ scale: 0.86 }} onClick={() => go(i + d)} aria-label={l} className="grid grid-cols-1 h-11 w-11 place-items-center rounded-full border-[1.5px] border-line hover:bg-brand/[.07] dark:hover:bg-white/[.08]"><I size={20} /></motion.button>
           ))}
         </div>
       </div>
@@ -87,7 +87,7 @@ export default function Product({ id }) {
             <div className="flex flex-wrap gap-2.5">
               {p.colors.map(c => (
                 <motion.button key={c} whileTap={{ scale: 0.86 }} onClick={() => setColor(c)} aria-pressed={c === color} aria-label={COLORS[c].name}
-                  className={`grid h-11 w-11 place-items-center rounded-full border-2 transition-colors ${c === color ? 'border-forest dark:border-sand' : 'border-transparent'}`}>
+                  className={`grid h-11 w-11 place-items-center rounded-full border-2 transition-colors ${c === color ? 'border-brand dark:border-onbrand' : 'border-transparent'}`}>
                   <i className="h-8 w-8 rounded-full border border-black/15 dark:border-white/30" style={{ background: COLORS[c].swatch }} />
                 </motion.button>
               ))}
@@ -105,8 +105,8 @@ export default function Product({ id }) {
               </AnimatePresence>
               {p.out ? 'Out of stock' : added ? 'Added to cart' : 'Add to cart'}
             </Btn>
-            <Btn variant="tang" magnetic className="min-h-[54px] w-full sm:w-auto sm:flex-[1_1_180px]" disabled={p.out} onClick={() => { add(p.id, color, qty); setPanel('cart') }}>
-              Buy now <BtnArrow />
+            <Btn variant="accent" magnetic className="min-h-[54px] w-full sm:w-auto sm:flex-[1_1_180px]" disabled={p.out} onClick={() => { add(p.id, color, qty); setPanel('cart') }}>
+              Buy now
             </Btn>
           </div>
 
@@ -114,7 +114,7 @@ export default function Product({ id }) {
             {[[Truck, <><b>Next-day delivery in Abuja.</b> 3 to 7 business days interstate.</>],
               [ShieldCheck, <>Free delivery on orders of {naira(STORE.freeAt)} and above.</>],
               [MessageCircle, <>Questions about fit? <a className="border-b-[1.5px] border-current font-semibold" href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener">Chat on WhatsApp</a></>]].map(([I, txt], j) => (
-              <div key={j} className="flex items-center gap-3 px-4 py-3.5 text-sm"><I size={21} strokeWidth={1.7} className="flex-none text-forest dark:text-mint" /><span>{txt}</span></div>
+              <div key={j} className="flex items-center gap-3 px-4 py-3.5 text-sm"><I size={21} strokeWidth={1.7} className="flex-none text-brand dark:text-soft" /><span>{txt}</span></div>
             ))}
           </div>
 

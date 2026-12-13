@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Heart as HeartIcon, MapPin, MessageCircle, Phone, Plus, BtnArrow } from '../icon'
+import { ArrowRight, Heart as HeartIcon, MapPin, MessageCircle, Phone, Plus } from '../icon'
 import { PRODUCTS, STORE, naira } from '../data'
 import { Btn, Crumb, Img, Mark, Reveal, spring } from '../ui'
 import { Grid } from '../components/Commerce'
@@ -15,9 +15,9 @@ export function About() {
     <>
       <section className="wrap pt-6"><Crumb items={[['About']]} /></section>
       <section className="wrap">
-        <div className="relative overflow-hidden rounded-[28px] bg-forest">
+        <div className="relative overflow-hidden rounded-[28px] bg-brand">
           <Img k="about-store" eager sizes="(max-width: 1240px) 100vw, 1240px" className="absolute inset-0" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest/85 via-forest/40 to-forest/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand/85 via-brand/40 to-brand/10" />
           <div className="relative flex min-h-[440px] items-end p-4 sm:p-8 lg:min-h-[520px] lg:p-12">
             <div className="glass-ink max-w-2xl rounded-[24px] p-6 text-cream sm:p-9">
               <Mark className="mb-5 h-10 w-[46px] text-cream" />
@@ -34,7 +34,7 @@ export function About() {
           <p className="mt-4 text-[17px] text-muted">We pick frames in shapes that suit real faces: squares and rounds, soft ovals, cateyes, aviators and barely-there rimless styles. Each one comes in the colours that wear best.</p>
           <h2 className="mt-10 text-[32px] lg:text-[42px]">Where to find us</h2>
           <p className="mt-4 text-[17px] text-muted">Our headquarters is in Abuja, FCT, and we hold pop-up events around the city with try-ons and offers. Order online any time, or talk to us on WhatsApp. We usually reply within about 10 minutes.</p>
-          <div className="mt-7 flex flex-wrap gap-3"><Btn href="#shop" variant="tang" magnetic>Shop the collection <BtnArrow /></Btn><Btn href="#contact" variant="line">Contact us</Btn></div>
+          <div className="mt-7 flex flex-wrap gap-3"><Btn href="#shop" variant="accent" magnetic>Shop the collection</Btn><Btn href="#contact" variant="line">Contact us</Btn></div>
           <p className="mt-6 text-[13px] text-muted">Placeholder story built from the store's public details. Swap in the founder's own words.</p>
         </Reveal>
       </section>
@@ -58,10 +58,10 @@ export function Faq() {
       <section className="wrap grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
         <div>
           <div className="glass rounded-[24px] p-6">
-            <MessageCircle className="text-tang" size={28} strokeWidth={1.7} />
+            <MessageCircle className="text-accent" size={28} strokeWidth={1.7} />
             <h2 className="mt-3 text-2xl">Can't find your answer?</h2>
             <p className="mt-2 text-muted">We usually reply on WhatsApp within about 10 minutes.</p>
-            <Btn href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener" variant="tang" magnetic className="mt-5">Chat with us</Btn>
+            <Btn href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener" variant="accent" magnetic className="mt-5">Chat with us</Btn>
           </div>
         </div>
         <div className="border-t border-line">
@@ -69,7 +69,7 @@ export function Faq() {
             <div key={i} className="border-b border-line">
               <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-xl">
                 {q}
-                <motion.span animate={{ rotate: open === i ? 135 : 0 }} transition={spring} className={`grid h-8 w-8 flex-none place-items-center rounded-full transition-colors ${open === i ? 'bg-tang text-tang-ink' : 'bg-sunk'}`}><Plus size={16} /></motion.span>
+                <motion.span animate={{ rotate: open === i ? 135 : 0 }} transition={spring} className={`grid h-8 w-8 flex-none place-items-center rounded-full transition-colors ${open === i ? 'bg-accent text-accent-ink' : 'bg-sunk'}`}><Plus size={16} /></motion.span>
               </button>
               <AnimatePresence initial={false}>
                 {open === i && (
@@ -113,15 +113,15 @@ export function Contact() {
     if (!next.email && !/^\S+@\S+\.\S+$/.test(f.get('email'))) next.email = 'Enter a valid email address.'
     setErrs(next); setNote(Object.keys(next).length ? '' : 'Prototype: messages are not sent yet. Reach the store on WhatsApp for now.')
   }
-  const Info = ({ I, t, v, children }) => <div className="flex gap-4 p-6"><I size={22} strokeWidth={1.7} className="mt-1 flex-none text-tang" /><div><h4 className="text-[13px] font-semibold text-mint">{t}</h4><p className="font-display text-xl">{v}</p>{children}</div></div>
+  const Info = ({ I, t, v, children }) => <div className="flex gap-4 p-6"><I size={22} strokeWidth={1.7} className="mt-1 flex-none text-accent" /><div><h4 className="text-[13px] font-semibold text-soft">{t}</h4><p className="font-display text-xl">{v}</p>{children}</div></div>
   return (
     <>
       <Head crumb="Contact" title="Talk to us" sub="Questions about a frame, an order or delivery? Send a message, call, or chat with us on WhatsApp." />
       <section className="wrap grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-12">
-        <div className="divide-y divide-forest-line self-start overflow-hidden rounded-[24px] bg-forest text-sand">
+        <div className="divide-y divide-brand-line self-start overflow-hidden rounded-[24px] bg-brand text-onbrand">
           <Info I={MapPin} t="Visit us" v="Abuja, FCT" />
           <Info I={Phone} t="Call us" v={STORE.phone} />
-          <Info I={MessageCircle} t="WhatsApp" v="Replies in about 10 minutes"><Btn href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener" variant="tang" magnetic className="mt-4">Start a chat</Btn></Info>
+          <Info I={MessageCircle} t="WhatsApp" v="Replies in about 10 minutes"><Btn href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener" variant="accent" magnetic className="mt-4">Start a chat</Btn></Info>
         </div>
         <form noValidate onSubmit={submit} className="glass grid grid-cols-1 gap-4 rounded-[24px] p-6 sm:p-8">
           <h2 className="text-[28px]">Send a message</h2>
@@ -135,7 +135,7 @@ export function Contact() {
             <textarea name="message" rows={5} placeholder="Tell us which frame you're asking about" className="field" onChange={() => errs.message && setErrs({ ...errs, message: '' })} aria-invalid={!!errs.message} />
             {errs.message && <span className="text-[13px] text-[#B3261E]">{errs.message}</span>}
           </label>
-          <Btn className="justify-self-start">Send message <BtnArrow /></Btn>
+          <Btn className="justify-self-start">Send message</Btn>
           <p className="min-h-[20px] text-[13px] text-muted" aria-live="polite">{note}</p>
         </form>
       </section>
@@ -175,10 +175,10 @@ export function Account() {
             {step === 2 && <p className="text-[13px] text-muted">Prototype: no code is sent. Sign-in connects to Bumpa in the live build.</p>}
           </form>
         </div>
-        <div className="hidden overflow-hidden rounded-[28px] bg-forest p-10 text-sand lg:flex lg:flex-col lg:justify-end">
-          <Mark className="mb-auto h-14 w-16 text-sand" />
+        <div className="hidden overflow-hidden rounded-[28px] bg-brand p-10 text-onbrand lg:flex lg:flex-col lg:justify-end">
+          <Mark className="mb-auto h-14 w-16 text-onbrand" />
           <h2 className="text-4xl">Your orders, saved frames and details in one place.</h2>
-          <p className="mt-3 text-mint">Track deliveries, reorder favourites and check out faster next time.</p>
+          <p className="mt-3 text-soft">Track deliveries, reorder favourites and check out faster next time.</p>
         </div>
       </section>
     </>
@@ -193,7 +193,7 @@ export function Wishlist() {
       <Head crumb="Wishlist" title="Your wishlist" />
       <section className="wrap">
         <Grid items={items} empty={<>
-          <div className="glass mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full text-tang"><HeartIcon size={30} strokeWidth={1.6} /></div>
+          <div className="glass mx-auto mb-5 grid h-20 w-20 place-items-center rounded-full text-accent"><HeartIcon size={30} strokeWidth={1.6} /></div>
           <h3 className="text-2xl">Save the frames you love</h3><p className="mb-5 mt-2 text-muted">Tap the heart on any product and it'll appear here.</p><Btn href="#shop">Browse the shop</Btn></>} />
       </section>
     </>

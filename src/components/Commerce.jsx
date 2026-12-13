@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X, BtnArrow } from '../icon'
+import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X } from '../icon'
 import { COLORS, PRODUCTS, byId, colOf, naira } from '../data'
 import { Btn, Counter, Heart, Img, fine, spring } from '../ui'
 import { useStore } from '../store'
@@ -24,7 +24,7 @@ export function ProductCard({ p, priority }) {
         </a>
       </div>
       {(p.out || p.isNew) && (
-        <span className={`absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[11px] font-bold ${p.out ? 'glass text-muted' : 'bg-tang text-tang-ink'}`}>{p.out ? 'Out of stock' : 'New'}</span>
+        <span className={`absolute left-3 top-3 z-[2] rounded-full px-2.5 py-1 text-[11px] font-bold ${p.out ? 'glass text-muted' : 'bg-accent text-accent-ink'}`}>{p.out ? 'Out of stock' : 'New'}</span>
       )}
       <Heart on={wish.has(p.id)} onClick={() => toggleWish(p.id)} label={`Save ${p.name}`} className="glass absolute right-2.5 top-2.5 z-[2]" />
       <div className="relative z-[2] flex flex-1 flex-col gap-0.5 p-3 sm:p-4">
@@ -34,7 +34,7 @@ export function ProductCard({ p, priority }) {
         <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <span className="font-display text-lg tabular-nums sm:text-xl">{naira(p.price)}</span>
           <motion.button whileTap={{ scale: 0.88 }} transition={spring} onClick={quick} disabled={p.out} aria-label={p.out ? 'Out of stock' : `Add ${p.name} to cart`}
-            className={`flex h-10 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-[11px] text-sm font-semibold transition-[max-width,background-color] duration-500 ease-out sm:h-11 sm:px-3 ${done ? 'max-w-10 bg-tang text-tang-ink sm:max-w-[150px]' : 'max-w-10 bg-forest text-sand hover:bg-tang hover:text-tang-ink sm:max-w-11 [@media(hover:hover)]:group-hover:max-w-[150px]'} disabled:bg-sunk2 disabled:text-muted`}>
+            className={`flex h-10 items-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-[11px] text-sm font-semibold transition-[max-width,background-color] duration-500 ease-out sm:h-11 sm:px-3 ${done ? 'max-w-10 bg-accent text-accent-ink sm:max-w-[150px]' : 'max-w-10 bg-brand text-onbrand hover:bg-accent hover:text-accent-ink sm:max-w-11 [@media(hover:hover)]:group-hover:max-w-[150px]'} disabled:bg-sunk2 disabled:text-muted`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.span key={done ? 'c' : p.out ? 'x' : 'p'} initial={{ rotate: -90, scale: 0.4, opacity: 0 }} animate={{ rotate: 0, scale: 1, opacity: 1 }} exit={{ rotate: 90, scale: 0.4, opacity: 0 }} transition={spring} className="flex-none">
                 {done ? <Check size={19} /> : p.out ? <X size={19} /> : <Plus size={19} />}
@@ -71,9 +71,9 @@ export function CartDrawer() {
       foot={cart.length > 0 && (
         <div className="border-t border-line px-6 pb-[calc(18px+env(safe-area-inset-bottom))] pt-4">
           <p className="text-[13px] text-muted">{left > 0 ? <>Add <b className="text-ink">{naira(left)}</b> more for free delivery</> : <b className="text-ink">You get free delivery</b>}</p>
-          <div className="mb-4 mt-2 h-1.5 overflow-hidden rounded-full bg-sunk2"><motion.i className="block h-full rounded-full bg-tang" animate={{ width: `${Math.min(100, (total / freeAt) * 100)}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} /></div>
+          <div className="mb-4 mt-2 h-1.5 overflow-hidden rounded-full bg-sunk2"><motion.i className="block h-full rounded-full bg-accent" animate={{ width: `${Math.min(100, (total / freeAt) * 100)}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} /></div>
           <div className="mb-3.5 flex items-baseline justify-between"><span>Subtotal</span><Counter to={total} format={naira} duration={0.6} className="font-display text-[26px] tabular-nums" /></div>
-          <Btn variant="tang" className="w-full" onClick={() => toast('In the live build, checkout hands off to the Bumpa store')}>Checkout <BtnArrow /></Btn>
+          <Btn variant="accent" className="w-full" onClick={() => toast('In the live build, checkout hands off to the Bumpa store')}>Checkout</Btn>
         </div>
       )}>
       {cart.length ? (
@@ -95,7 +95,7 @@ export function CartDrawer() {
                       <p className="font-display text-[17px] tabular-nums">{naira(p.price * l.qty)}</p>
                       <motion.button onClick={() => remove(i)} aria-label={`Remove ${p.name} from cart`} title="Remove"
                         whileHover={{ rotate: [0, -14, 11, -6, 0] }} whileTap={{ scale: 0.82 }} transition={{ duration: 0.45 }}
-                        className="ml-auto mt-1.5 grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-tang/10 hover:text-tang">
+                        className="ml-auto mt-1.5 grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-accent/10 hover:text-accent">
                         <Trash2 size={18} strokeWidth={1.8} />
                       </motion.button>
                     </div>
@@ -107,7 +107,7 @@ export function CartDrawer() {
         </ul>
       ) : (
         <div className="px-6 py-14 text-center">
-          <div className="glass mx-auto mb-5 grid h-24 w-24 place-items-center rounded-full text-forest dark:text-mint"><ShoppingBag size={36} strokeWidth={1.5} /></div>
+          <div className="glass mx-auto mb-5 grid h-24 w-24 place-items-center rounded-full text-brand dark:text-soft"><ShoppingBag size={36} strokeWidth={1.5} /></div>
           <h3 className="text-2xl">Your cart is ready when you are</h3>
           <p className="mb-5 mt-1.5 text-muted">Pick a frame you love and it'll wait here.</p>
           <Btn href="#shop" onClick={close}>Start shopping</Btn>
@@ -147,11 +147,11 @@ export function SearchOverlay() {
         <motion.div role="dialog" aria-label="Search products" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           className="fixed inset-0 z-[70] overflow-y-auto bg-paper/80 backdrop-blur-2xl backdrop-saturate-150">
           <div className="wrap pb-16 pt-6">
-            <motion.div initial={{ y: -14 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} className="flex items-center gap-3 border-b-2 border-forest pb-2 dark:border-mint/50">
-              <SearchIcon size={26} className="flex-none text-forest dark:text-mint" />
+            <motion.div initial={{ y: -14 }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} className="flex items-center gap-3 border-b-2 border-brand pb-2 dark:border-soft/50">
+              <SearchIcon size={26} className="flex-none text-brand dark:text-soft" />
               <input ref={input} value={q} onChange={e => setQ(e.target.value)} type="search" placeholder="Search frames, sunnies…" aria-label="Search products"
                 className="min-w-0 flex-1 bg-transparent py-1.5 font-display text-[26px] outline-none placeholder:text-muted/70 md:text-[40px]" />
-              <button onClick={() => setPanel(null)} aria-label="Close search" className="grid h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] dark:hover:bg-white/[.08]"><X size={22} /></button>
+              <button onClick={() => setPanel(null)} aria-label="Close search" className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand/[.07] dark:hover:bg-white/[.08]"><X size={22} /></button>
             </motion.div>
             <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {hits.length ? hits.map((p, i) => (
