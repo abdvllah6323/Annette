@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: clip; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.05; }
+  :focus-visible { outline: 2px solid #FF6B2C; outline-offset: 3px; border-radius: 8px; }
+  button { -webkit-tap-highlight-color: transparent; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-wrap px-4 sm:px-6 lg:px-8; }
+  .glass { @apply border border-white/40 bg-white/55 shadow-glass backdrop-blur-xl backdrop-saturate-150; }
+  .glass-dark { @apply border border-white/15 bg-forest/35 backdrop-blur-xl backdrop-saturate-150; }
+  .glass-ink { @apply border border-white/20 bg-white/10 backdrop-blur-xl backdrop-saturate-150; }
+  .chip { @apply inline-flex min-h-[40px] items-center gap-1.5 rounded-full border-[1.5px] border-line px-4 text-sm font-medium transition-colors hover:border-forest; }
+  .chip[aria-pressed='true'] { @apply border-forest bg-forest text-sand; }
+  .field { @apply w-full rounded-2xl border-[1.5px] border-line bg-white px-4 py-3 text-base transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/10; }
+  .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+}
+.spot::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,107,44,.16), transparent 65%); }
+@media (hover: hover) and (pointer: fine) { .spot:hover::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
