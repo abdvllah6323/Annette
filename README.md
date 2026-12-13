@@ -39,7 +39,7 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 - **Icons:** [Uicons by Flaticon](https://www.flaticon.com/uicons) (regular rounded), credited in the footer as the Flaticon license requires. `scripts/extract-icons.py` copies just the 27 icons in use out of the npm package's icon fonts into `src/icons.js` as SVG paths, about 16 KB in place of several 300 KB fonts.
 - **Light and dark themes:** the toggle in the header switches themes with a circle that sweeps across the whole screen from the button (View Transitions API, with an instant fallback). The choice is remembered, and the default follows the device setting.
 - **Logo:** the AC monogram is traced from the store's original logo and set in the new palette, with the spaced-capitals wordmark.
-- **Glassmorphism:** frosted panels sit over photography in the hero, collection cards, banners and promo panels. The header, cart drawer, search, toasts and chips are frosted too, which suits an eyewear brand.
+- **Glassmorphism:** frosted panels sit over photography in the collection cards, banners, promo panels and hero chips. The header, cart drawer, search, toasts and chips are frosted too, which suits an eyewear brand.
 
 ## SEO and sharing
 
