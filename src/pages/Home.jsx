@@ -21,7 +21,7 @@ function Trust() {
         <div key={i} className={`group flex flex-col gap-3 px-5 py-5 sm:px-6 lg:flex-row lg:items-center lg:gap-4 ${i % 2 ? 'border-l border-brand-line' : ''} ${i > 1 ? 'border-t border-brand-line lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
           <motion.span initial={{ scale: 0, rotate: -30 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 380, damping: 18, delay: 0.08 * i }}
-            className="grid h-11 w-11 flex-none place-items-center rounded-full bg-accent/15 text-accent transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            className="grid h-11 w-11 flex-none place-items-center rounded-full bg-onbrand/10 text-onbrand transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
             <I size={22} />
           </motion.span>
           <div>
