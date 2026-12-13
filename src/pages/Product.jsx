@@ -1,6 +1,6 @@
 import { Fragment, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Star, Truck } from '../icon'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Star, Truck, BtnArrow } from '../icon'
 import { COLORS, PRODUCTS, STORE, byId, colOf, naira } from '../data'
 import { Btn, Crumb, Heart, Img, Tabs, spring } from '../ui'
 import { Grid, Qty } from '../components/Commerce'
@@ -106,7 +106,7 @@ export default function Product({ id }) {
               {p.out ? 'Out of stock' : added ? 'Added to cart' : 'Add to cart'}
             </Btn>
             <Btn variant="tang" magnetic className="min-h-[54px] w-full sm:w-auto sm:flex-[1_1_180px]" disabled={p.out} onClick={() => { add(p.id, color, qty); setPanel('cart') }}>
-              Buy now <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              Buy now <BtnArrow />
             </Btn>
           </div>
 

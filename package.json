@@ -16,9 +16,9 @@
     "react-dom": "18.3.1"
   },
   "devDependencies": {
-    "@fontsource/archivo": "^5.1.0",
     "@fontsource/bodoni-moda": "^5.1.0",
     "@fontsource/jost": "^5.1.0",
+    "@fontsource/montserrat": "^5.1.0",
     "@fontsource/syne": "^5.1.0",
     "@vitejs/plugin-react": "4.3.4",
     "autoprefixer": "10.4.20",

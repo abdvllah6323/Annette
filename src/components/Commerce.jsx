@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X } from '../icon'
+import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X, BtnArrow } from '../icon'
 import { COLORS, PRODUCTS, byId, colOf, naira } from '../data'
 import { Btn, Counter, Heart, Img, fine, spring } from '../ui'
 import { useStore } from '../store'
@@ -73,7 +73,7 @@ export function CartDrawer() {
           <p className="text-[13px] text-muted">{left > 0 ? <>Add <b className="text-ink">{naira(left)}</b> more for free delivery</> : <b className="text-ink">You get free delivery</b>}</p>
           <div className="mb-4 mt-2 h-1.5 overflow-hidden rounded-full bg-sunk2"><motion.i className="block h-full rounded-full bg-tang" animate={{ width: `${Math.min(100, (total / freeAt) * 100)}%` }} transition={{ type: 'spring', stiffness: 120, damping: 20 }} /></div>
           <div className="mb-3.5 flex items-baseline justify-between"><span>Subtotal</span><Counter to={total} format={naira} duration={0.6} className="font-display text-[26px] tabular-nums" /></div>
-          <Btn variant="tang" className="w-full" onClick={() => toast('In the live build, checkout hands off to the Bumpa store')}>Checkout <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Btn>
+          <Btn variant="tang" className="w-full" onClick={() => toast('In the live build, checkout hands off to the Bumpa store')}>Checkout <BtnArrow /></Btn>
         </div>
       )}>
       {cart.length ? (

@@ -39,7 +39,7 @@
   .dark img { filter: brightness(.92) contrast(1.02); }
   html { scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
   body { overflow-x: clip; }
-  h1, h2, h3 { font-family: Syne, Jost, system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+  h1, h2, h3 { font-family: Syne, Montserrat, Jost, system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
   body { font-size: 16.5px; }
   :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 8px; }
   button { -webkit-tap-highlight-color: transparent; }

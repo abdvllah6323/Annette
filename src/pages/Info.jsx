@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Heart as HeartIcon, MapPin, MessageCircle, Phone, Plus } from '../icon'
+import { ArrowRight, Heart as HeartIcon, MapPin, MessageCircle, Phone, Plus, BtnArrow } from '../icon'
 import { PRODUCTS, STORE, naira } from '../data'
 import { Btn, Crumb, Img, Mark, Reveal, spring } from '../ui'
 import { Grid } from '../components/Commerce'
@@ -34,7 +34,7 @@ export function About() {
           <p className="mt-4 text-[17px] text-muted">We pick frames in shapes that suit real faces: squares and rounds, soft ovals, cateyes, aviators and barely-there rimless styles. Each one comes in the colours that wear best.</p>
           <h2 className="mt-10 text-[32px] lg:text-[42px]">Where to find us</h2>
           <p className="mt-4 text-[17px] text-muted">Our headquarters is in Abuja, FCT, and we hold pop-up events around the city with try-ons and offers. Order online any time, or talk to us on WhatsApp. We usually reply within about 10 minutes.</p>
-          <div className="mt-7 flex flex-wrap gap-3"><Btn href="#shop" variant="tang" magnetic>Shop the collection <ArrowRight size={18} /></Btn><Btn href="#contact" variant="line">Contact us</Btn></div>
+          <div className="mt-7 flex flex-wrap gap-3"><Btn href="#shop" variant="tang" magnetic>Shop the collection <BtnArrow /></Btn><Btn href="#contact" variant="line">Contact us</Btn></div>
           <p className="mt-6 text-[13px] text-muted">Placeholder story built from the store's public details. Swap in the founder's own words.</p>
         </Reveal>
       </section>
@@ -135,7 +135,7 @@ export function Contact() {
             <textarea name="message" rows={5} placeholder="Tell us which frame you're asking about" className="field" onChange={() => errs.message && setErrs({ ...errs, message: '' })} aria-invalid={!!errs.message} />
             {errs.message && <span className="text-[13px] text-[#B3261E]">{errs.message}</span>}
           </label>
-          <Btn className="justify-self-start">Send message <ArrowRight size={18} /></Btn>
+          <Btn className="justify-self-start">Send message <BtnArrow /></Btn>
           <p className="min-h-[20px] text-[13px] text-muted" aria-live="polite">{note}</p>
         </form>
       </section>

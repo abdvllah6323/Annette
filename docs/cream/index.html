@@ -47,17 +47,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- Naira sign (₦) drawn to match each font, since neither Syne nor Jost includes it.
-     Weight descriptors mirror Google's own faces (Syne is one variable 400-800 face; Jost is static per weight) so browsers merge them. -->
-<style>
-@font-face{font-family:Syne;font-weight:400 800;src:url(fonts/naira-syne-600.woff2) format('woff2');unicode-range:U+20A6}
-@font-face{font-family:Jost;font-weight:400;src:url(fonts/naira-jost-400.woff2) format('woff2');unicode-range:U+20A6}
-@font-face{font-family:Jost;font-weight:500;src:url(fonts/naira-jost-500.woff2) format('woff2');unicode-range:U+20A6}
-@font-face{font-family:Jost;font-weight:600;src:url(fonts/naira-jost-600.woff2) format('woff2');unicode-range:U+20A6}
-@font-face{font-family:Jost;font-weight:700;src:url(fonts/naira-jost-600.woff2) format('woff2');unicode-range:U+20A6}
-</style>
-  <script type="module" crossorigin src="./assets/index-BVSoL-0d.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-_LSnKSt3.css">
+<!-- Syne and Jost have no Naira sign (₦); this loads only that one character from Montserrat, and browsers borrow it automatically -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&text=%E2%82%A6&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-KvHNdmbp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BTnp1Wmh.css">
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 <div id="root"></div>

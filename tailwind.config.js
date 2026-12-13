@@ -20,9 +20,9 @@ export default {
         line: 'rgb(var(--line) / <alpha-value>)'
       },
       fontFamily: {
-        display: ['Syne', 'Jost', 'system-ui', 'sans-serif'],
-        wordmark: ['Jost', 'Futura', 'sans-serif'],
-        sans: ['Jost', 'Futura', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+        display: ['Syne', 'Montserrat', 'Jost', 'system-ui', 'sans-serif'],
+        wordmark: ['Jost', 'Montserrat', 'Futura', 'sans-serif'],
+        sans: ['Jost', 'Montserrat', 'Futura', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
       },
       maxWidth: { wrap: '1240px' },
       boxShadow: {
