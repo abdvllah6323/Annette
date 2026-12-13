@@ -15,7 +15,7 @@ SETS = {
 WANT = {
     'rr': ['search', 'user', 'heart', 'shopping-bag', 'cross-small', 'arrow-small-right', 'angle-small-left', 'angle-small-right',
            'angle-small-down', 'check', 'plus-small', 'minus-small', 'trash', 'shipping-fast', 'shield-check', 'comment-alt',
-           'marker', 'phone-call', 'glasses', 'sun', 'moon', 'feather', 'star', 'sunglasses'],
+           'marker', 'phone-call', 'glasses', 'sun', 'moon', 'feather', 'star', 'sunglasses', 'map-location-track', 'gift'],
     'sr': ['heart', 'star'],
     'brands': ['whatsapp'],
 }
