@@ -189,11 +189,16 @@ export function Toasts() {
 
 export function WhatsApp() {
   return (
+    <div className="group fixed bottom-[calc(18px+env(safe-area-inset-bottom))] right-[18px] z-50">
+      {/* pulsing rings that call attention to the chat button; they rest while hovered */}
+      <span aria-hidden="true" className="wa-ring pointer-events-none absolute bottom-0 right-0 h-14 w-14 rounded-full bg-[#25D366] transition-opacity group-hover:opacity-0" />
+      <span aria-hidden="true" className="wa-ring wa-ring-2 pointer-events-none absolute bottom-0 right-0 h-14 w-14 rounded-full bg-[#25D366] transition-opacity group-hover:opacity-0" />
     <motion.a href={`https://wa.me/${STORE.wa}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" whileTap={{ scale: 0.92 }}
-      className="group fixed bottom-[calc(18px+env(safe-area-inset-bottom))] right-[18px] z-50 flex h-14 max-w-14 items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full bg-[#25D366] px-4 text-sm font-semibold text-[#063B1E] shadow-lift transition-[max-width] duration-500 ease-out hover:max-w-[270px]">
-      <svg viewBox="0 0 24 24" className="h-6 w-6 flex-none" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" /></svg>
+      className="relative flex h-14 max-w-14 items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full bg-[#25D366] px-4 text-sm font-semibold text-[#063B1E] shadow-lift transition-[max-width] duration-500 ease-out hover:max-w-[270px]">
+      <svg viewBox="0 0 24 24" className="wa-icon h-6 w-6 flex-none" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z" /></svg>
       <span className="opacity-0 transition-opacity group-hover:opacity-100">Replies in about 10 minutes</span>
     </motion.a>
+    </div>
   )
 }
 

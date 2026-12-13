@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, X } from 'lucide-react'
+import { ArrowRight, Check, Minus, Plus, Search as SearchIcon, ShoppingBag, Trash2, X } from 'lucide-react'
 import { COLORS, PRODUCTS, byId, colOf, naira } from '../data'
 import { Btn, Counter, Heart, Img, fine, spring } from '../ui'
 import { useStore } from '../store'
@@ -93,7 +93,11 @@ export function CartDrawer() {
                     </div>
                     <div className="text-right">
                       <p className="font-serif text-[17px] tabular-nums">{naira(p.price * l.qty)}</p>
-                      <button onClick={() => remove(i)} className="mt-2 py-1.5 text-[13px] text-muted underline hover:text-ink">Remove</button>
+                      <motion.button onClick={() => remove(i)} aria-label={`Remove ${p.name} from cart`} title="Remove"
+                        whileHover={{ rotate: [0, -14, 11, -6, 0] }} whileTap={{ scale: 0.82 }} transition={{ duration: 0.45 }}
+                        className="ml-auto mt-1.5 grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-tang/10 hover:text-tang">
+                        <Trash2 size={18} strokeWidth={1.8} />
+                      </motion.button>
                     </div>
                   </div>
                 </motion.li>

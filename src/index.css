@@ -41,6 +41,13 @@
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,107,44,.16), transparent 65%); }
 @media (hover: hover) and (pointer: fine) { .spot:hover::before { opacity: 1; } }
 
+/* WhatsApp: two staggered rings pulse outward, and the icon gives a small nudge */
+@keyframes wa-ring { 0% { transform: scale(1); opacity: .55 } 75%, 100% { transform: scale(1.85); opacity: 0 } }
+@keyframes wa-nudge { 0%, 82%, 100% { transform: rotate(0) scale(1) } 86% { transform: rotate(-14deg) scale(1.12) } 90% { transform: rotate(12deg) scale(1.12) } 94% { transform: rotate(-6deg) scale(1.05) } }
+.wa-ring { animation: wa-ring 2.4s cubic-bezier(.22,1,.36,1) infinite; }
+.wa-ring-2 { animation-delay: 1.2s; }
+.wa-icon { animation: wa-nudge 4.8s ease-in-out infinite; transform-origin: 50% 55%; }
+
 /* Theme switch: the new theme sweeps across the whole screen as a circle from the toggle */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
