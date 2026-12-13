@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Annette Classics. Bringing you classic trends...</title>
-<meta name="claude:search" content="A redesigned online eyewear store concept with home, shop, collection and product pages, a cart drawer, wishlist, FAQ, returns and contact pages. Forest green and warm sand with tangerine buttons, frosted-glass panels over eyewear photography, a light and dark theme, and a serif display face. A pitch prototype for a sunglasses and optical frames shop, with springy micro-interactions like a sliding tab indicator, magnetic buttons, animated sorting and undo in the cart.">
+<meta name="claude:search" content="A redesigned online eyewear store concept with home, shop, collection and product pages, a cart drawer, wishlist, FAQ, returns and contact pages. Forest green and warm sand with tangerine buttons, frosted-glass panels over eyewear photography, a light and dark theme, and a Bodoni display face with Jost text. A pitch prototype for a sunglasses and optical frames shop, with springy micro-interactions like a sliding tab indicator, magnetic buttons, animated sorting and undo in the cart.">
 <meta name="description" content="Bringing you classic trends... Premium everyday eyewear from Abuja: sunglasses, clear and anti-bluelight frames. Next-day delivery within Abuja, free delivery from ₦100K.">
 <meta name="keywords" content="Annette Classics, eyewear Abuja, sunglasses Nigeria, anti-bluelight glasses, eyeglass frames, titanium frames, premium sunglasses">
 <meta name="author" content="Annette Classics">
@@ -46,7 +46,17 @@
 <meta name="application-name" content="Annette Classics">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Naira sign (₦) drawn to match each font, since neither Bodoni Moda nor Jost includes it.
+     Weight descriptors mirror Google's own faces (Bodoni Moda is one variable 400-700 face; Jost is static per weight) so browsers merge them. -->
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:400 700;src:url(fonts/naira-bodoni-500.woff2) format('woff2');unicode-range:U+20A6}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 700;src:url(fonts/naira-bodoni-500i.woff2) format('woff2');unicode-range:U+20A6}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/naira-jost-400.woff2) format('woff2');unicode-range:U+20A6}
+@font-face{font-family:Jost;font-weight:500;src:url(fonts/naira-jost-500.woff2) format('woff2');unicode-range:U+20A6}
+@font-face{font-family:Jost;font-weight:600;src:url(fonts/naira-jost-600.woff2) format('woff2');unicode-range:U+20A6}
+@font-face{font-family:Jost;font-weight:700;src:url(fonts/naira-jost-600.woff2) format('woff2');unicode-range:U+20A6}
+</style>
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 <div id="root"></div>

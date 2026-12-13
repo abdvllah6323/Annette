@@ -35,7 +35,7 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 ## Look
 
 - **Palette:** forest `#0F3B2E` (dominant), sand `#F3EDE3` (support) and tangerine `#FF6B2C` (buttons and accents only).
-- **Type:** Fraunces for headings and Inter for text.
+- **Type:** Bodoni Moda (high-contrast fashion serif) for headings and prices, Jost (geometric sans, matching the logo's spaced wordmark) for text. Neither font has a ₦ sign, so `scripts/make-naira.py` builds a matching ₦ from each font's own N plus two bars, in tiny fonts (`public/fonts`, about 2 KB total) loaded through `unicode-range`.
 - **Light and dark themes:** the toggle in the header switches themes with a circle that sweeps across the whole screen from the button (View Transitions API, with an instant fallback). The choice is remembered, and the default follows the device setting.
 - **Logo:** the AC monogram is traced from the store's original logo and set in the new palette, with the spaced-capitals wordmark.
 - **Glassmorphism:** frosted panels sit over photography in the hero, collection cards, banners and promo panels. The header, cart drawer, search, toasts and chips are frosted too, which suits an eyewear brand.

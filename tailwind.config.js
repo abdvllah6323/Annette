@@ -19,9 +19,9 @@ export default {
         line: 'rgb(var(--line) / <alpha-value>)'
       },
       fontFamily: {
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        wordmark: ['Jost', 'Inter', 'sans-serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+        serif: ['"Bodoni Moda"', 'Didot', 'Georgia', 'serif'],
+        wordmark: ['Jost', 'Futura', 'sans-serif'],
+        sans: ['Jost', 'Futura', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
       },
       maxWidth: { wrap: '1240px' },
       boxShadow: {
