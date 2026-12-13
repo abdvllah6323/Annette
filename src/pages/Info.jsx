@@ -19,8 +19,8 @@ export function About() {
           <Img k="about-store" eager sizes="(max-width: 1240px) 100vw, 1240px" className="absolute inset-0" />
           <div className="absolute inset-0 bg-gradient-to-r from-forest/85 via-forest/40 to-forest/10" />
           <div className="relative flex min-h-[440px] items-end p-4 sm:p-8 lg:min-h-[520px] lg:p-12">
-            <div className="glass-ink max-w-2xl rounded-[24px] p-6 text-paper sm:p-9">
-              <Mark className="mb-5 h-10 w-12 text-paper" />
+            <div className="glass-ink max-w-2xl rounded-[24px] p-6 text-cream sm:p-9">
+              <Mark className="mb-5 h-10 w-[46px] text-cream" />
               <h1 className="text-[40px] lg:text-6xl">Classic trends, worn every day</h1>
               <p className="mt-4 text-lg text-white/85">Annette Classics is an Abuja eyewear store. We bring you sunglasses, clear and anti-bluelight frames, titanium pieces and a premium line, and we deliver them across Nigeria.</p>
             </div>
@@ -69,7 +69,7 @@ export function Faq() {
             <div key={i} className="border-b border-line">
               <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 py-5 text-left font-serif text-xl">
                 {q}
-                <motion.span animate={{ rotate: open === i ? 135 : 0, backgroundColor: open === i ? '#FF6B2C' : '#F3EDE3' }} transition={spring} className="grid grid-cols-1 h-8 w-8 flex-none place-items-center rounded-full"><Plus size={16} /></motion.span>
+                <motion.span animate={{ rotate: open === i ? 135 : 0 }} transition={spring} className={`grid h-8 w-8 flex-none place-items-center rounded-full transition-colors ${open === i ? 'bg-tang text-tang-ink' : 'bg-sunk'}`}><Plus size={16} /></motion.span>
               </button>
               <AnimatePresence initial={false}>
                 {open === i && (

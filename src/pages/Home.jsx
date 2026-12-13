@@ -16,7 +16,7 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/25 to-transparent md:bg-gradient-to-r md:from-forest/75 md:via-forest/25 md:to-transparent" />
         <div className="relative flex min-h-[640px] flex-col justify-end p-3 sm:p-6 md:min-h-[min(680px,82vh)] md:justify-center md:p-10 lg:p-14">
           <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="glass-ink max-w-[560px] rounded-[22px] p-5 text-paper sm:p-8 md:p-10">
+            className="glass-ink max-w-[560px] rounded-[22px] p-5 text-cream sm:p-8 md:p-10">
             <h1 className="text-[36px] sm:text-5xl lg:text-[64px]">Premium everyday <em className="text-tang">eyewear</em>.</h1>
             <p className="mt-3 max-w-[42ch] text-[15px] text-white/85 sm:mt-4 sm:text-[17px]">Sunglasses, clear and anti-bluelight frames, delivered next day across Abuja and nationwide in a few days.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
@@ -25,9 +25,9 @@ function Hero() {
               <a href="#arrivals" className="border-b-[1.5px] border-current pb-0.5 text-[15px] font-semibold sm:hidden">See what's new</a>
             </div>
             <dl className="mt-8 hidden grid-cols-3 sm:grid gap-4 border-t border-white/20 pt-5 text-[13px] text-white/75">
-              <div className="flex flex-col-reverse"><dt>Frames from</dt><dd className="font-serif text-xl text-paper sm:text-2xl">{naira(minPrice)}</dd></div>
-              <div className="flex flex-col-reverse"><dt>Styles in store</dt><dd className="font-serif text-xl text-paper sm:text-2xl">{PRODUCTS.length}+</dd></div>
-              <div className="flex flex-col-reverse"><dt>Collections</dt><dd className="font-serif text-xl text-paper sm:text-2xl">{COLS.length}</dd></div>
+              <div className="flex flex-col-reverse"><dt>Frames from</dt><dd className="font-serif text-xl text-cream sm:text-2xl">{naira(minPrice)}</dd></div>
+              <div className="flex flex-col-reverse"><dt>Styles in store</dt><dd className="font-serif text-xl text-cream sm:text-2xl">{PRODUCTS.length}+</dd></div>
+              <div className="flex flex-col-reverse"><dt>Collections</dt><dd className="font-serif text-xl text-cream sm:text-2xl">{COLS.length}</dd></div>
             </dl>
           </motion.div>
         </div>
@@ -130,7 +130,7 @@ function Popup() {
   const [msg, setMsg] = useState('')
   return (
     <section className="wrap pt-16 lg:pt-24">
-      <Reveal className="grid grid-cols-1 overflow-hidden rounded-[28px] bg-sand md:grid-cols-2">
+      <Reveal className="grid grid-cols-1 overflow-hidden rounded-[28px] bg-sunk md:grid-cols-2">
         <Img k="popup" sizes="(max-width: 768px) 100vw, 620px" className="min-h-[260px] md:min-h-[420px]" />
         <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-14">
           <h2 className="text-[32px] lg:text-[42px]">Catch us at the next Abuja pop-up</h2>

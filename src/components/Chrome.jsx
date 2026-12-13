@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Heart as HeartIcon, Search, ShoppingBag, User, X, ArrowRight, ChevronRight } from 'lucide-react'
 import { COLS, colCount, STORE } from '../data'
-import { Mark, fine, spring } from '../ui'
+import { Mark, ThemeToggle, Wordmark, fine, spring } from '../ui'
 import { useStore } from '../store'
 
 const NOTES = [
@@ -37,7 +37,7 @@ function Badge({ n }) {
 }
 
 const IconBtn = ({ children, className = '', ...p }) => (
-  <motion.button whileTap={{ scale: 0.86 }} transition={spring} className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-forest/[.07] ${className}`} {...p}>{children}</motion.button>
+  <motion.button whileTap={{ scale: 0.86 }} transition={spring} className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-forest/[.07] dark:hover:bg-white/[.08] ${className}`} {...p}>{children}</motion.button>
 )
 
 /* 07 menu to close morph */
@@ -58,11 +58,11 @@ export function Header({ route }) {
   const [drop, setDrop] = useState(false)
   useEffect(() => { const f = () => setScrolled(scrollY > 8); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f) }, [])
   useEffect(() => setDd(false), [route])
-  const navCls = on => `rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors ${on ? 'bg-forest text-sand' : 'hover:bg-forest/[.07]'}`
+  const navCls = on => `rounded-full px-3.5 py-2.5 text-sm font-medium transition-colors ${on ? 'bg-forest text-sand' : 'hover:bg-forest/[.07] dark:hover:bg-white/[.08]'}`
   return (
     <>
       <Announce />
-      <header className={`sticky top-0 z-40 border-b transition-[background,border-color,box-shadow] duration-300 ${scrolled ? 'border-white/60 bg-paper/70 shadow-[0_8px_30px_-20px_rgba(15,59,46,.5)] backdrop-blur-xl backdrop-saturate-150' : 'border-transparent bg-paper'}`}>
+      <header className={`sticky top-0 z-40 border-b transition-[background,border-color,box-shadow] duration-300 ${scrolled ? 'border-white/60 dark:border-white/[.06] bg-paper/70 shadow-[0_8px_30px_-20px_rgba(15,59,46,.5)] backdrop-blur-xl backdrop-saturate-150' : 'border-transparent bg-paper'}`}>
         <div className="wrap grid h-16 grid-cols-[1fr_auto_1fr] items-center lg:h-[72px]">
           <div className="flex items-center gap-1">
             <IconBtn className="lg:hidden" aria-label={panel === 'menu' ? 'Close menu' : 'Open menu'} aria-expanded={panel === 'menu'} onClick={() => setPanel(panel === 'menu' ? null : 'menu')}><Burger open={panel === 'menu'} /></IconBtn>
@@ -77,7 +77,7 @@ export function Header({ route }) {
                   <motion.div initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }} transition={{ duration: 0.22 }}
                     className="glass absolute left-0 top-[calc(100%+8px)] w-[310px] origin-top-left rounded-2xl p-2">
                     {COLS.map(c => (
-                      <a key={c.id} href={`#c-${c.id}`} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-white/70">
+                      <a key={c.id} href={`#c-${c.id}`} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-card/70">
                         {c.name}<span className="text-muted">{colCount(c.id) || '—'}</span>
                       </a>
                     ))}
@@ -87,17 +87,18 @@ export function Header({ route }) {
             </div>
             <a href="#about" className={`${navCls(route === 'about')} hidden lg:block`}>About</a>
           </div>
-          <a href="#home" className="flex items-center gap-2.5 text-forest" aria-label="Annette Classics home">
-            <Mark className="h-8 w-9 lg:h-10 lg:w-11" />
-            <span className="whitespace-nowrap font-serif text-lg text-ink lg:text-[21px]">Annette Classics</span>
+          <a href="#home" className="flex flex-col items-center gap-1 text-forest dark:text-sand" aria-label="Annette Classics home">
+            <Mark className="h-[26px] w-[30px] lg:h-[30px] lg:w-[35px]" />
+            <Wordmark className="text-[10px] text-ink lg:text-[11px]" />
           </a>
           <div className="flex items-center justify-end gap-0.5">
+            <ThemeToggle />
             <IconBtn className="hidden lg:grid" aria-label="Search" onClick={() => setPanel('search')}><Search size={21} strokeWidth={1.8} /></IconBtn>
-            <a href="#account" aria-label="Account" className="hidden h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] lg:grid"><User size={21} strokeWidth={1.8} /></a>
-            <a href="#wishlist" aria-label="Wishlist" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] lg:grid"><HeartIcon size={21} strokeWidth={1.8} /><Badge n={wish.size} /></a>
+            <a href="#account" aria-label="Account" className="hidden h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] dark:hover:bg-white/[.08] lg:grid"><User size={21} strokeWidth={1.8} /></a>
+            <a href="#wishlist" aria-label="Wishlist" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-forest/[.07] dark:hover:bg-white/[.08] lg:grid"><HeartIcon size={21} strokeWidth={1.8} /><Badge n={wish.size} /></a>
             {/* 11 drop target for dragged products */}
             <motion.button whileTap={{ scale: 0.86 }} animate={{ scale: drop ? 1.18 : 1 }} transition={spring} aria-label="Open cart"
-              className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors ${drop ? 'bg-tang text-tang-ink' : 'hover:bg-forest/[.07]'}`}
+              className={`relative grid h-11 w-11 place-items-center rounded-full transition-colors ${drop ? 'bg-tang text-tang-ink' : 'hover:bg-forest/[.07] dark:hover:bg-white/[.08]'}`}
               onClick={() => setPanel(panel === 'cart' ? null : 'cart')}
               onDragOver={e => { e.preventDefault(); setDrop(true) }} onDragLeave={() => setDrop(false)}
               onDrop={e => { e.preventDefault(); setDrop(false); const id = e.dataTransfer.getData('text/plain'); if (id) { add(id); toast('Added to cart') } }}>
@@ -117,7 +118,7 @@ export function MenuDrawer() {
   const Row = ({ href, children }) => <a href={href} onClick={close} className="flex items-center justify-between border-b border-line py-3.5 font-serif text-2xl">{children}<ChevronRight size={18} /></a>
   return (
     <Drawer show={panel === 'menu'} side="left" label="Menu" onClose={close}
-      head={<a href="#home" onClick={close} className="flex items-center gap-2.5 text-forest"><Mark className="h-8 w-9" /><span className="font-serif text-lg text-ink">Annette Classics</span></a>}>
+      head={<a href="#home" onClick={close} className="flex items-center gap-3 text-forest dark:text-sand"><Mark className="h-7 w-8" /><Wordmark className="text-[11px] text-ink" /></a>}>
       <nav className="px-6">
         <Row href="#home">Home</Row><Row href="#shop">Shop all</Row>
         <button onClick={() => setOpen(v => !v)} aria-expanded={open} className="flex w-full items-center justify-between border-b border-line py-3.5 text-left font-serif text-2xl">
@@ -150,7 +151,7 @@ export function Drawer({ show, side = 'right', label, head, children, foot, onCl
           <motion.div key="s" className="fixed inset-0 z-[60] bg-forest/30 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.aside key="d" ref={ref} aria-label={label} role="dialog" aria-modal="true"
             initial={{ x: off }} animate={{ x: 0 }} exit={{ x: off }} transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-            className={`fixed bottom-0 top-0 z-[61] flex w-[min(440px,100vw)] flex-col border-white/50 bg-paper/85 shadow-[0_0_60px_-20px_rgba(0,0,0,.35)] backdrop-blur-2xl backdrop-saturate-150 ${side === 'right' ? 'right-0 border-l' : 'left-0 border-r'}`}>
+            className={`fixed bottom-0 top-0 z-[61] flex w-[min(440px,100vw)] flex-col border-white/50 dark:border-white/[.06] bg-paper/85 shadow-[0_0_60px_-20px_rgba(0,0,0,.35)] backdrop-blur-2xl backdrop-saturate-150 ${side === 'right' ? 'right-0 border-l' : 'left-0 border-r'}`}>
             <div className="flex items-center justify-between border-b border-line py-4 pl-6 pr-4">
               {head}
               <IconBtn data-close aria-label={`Close ${label.toLowerCase()}`} onClick={onClose}><X size={21} strokeWidth={1.8} /></IconBtn>
@@ -206,7 +207,7 @@ export function Footer() {
       <div className="wrap">
         <div className="grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            <a href="#home" className="flex items-center gap-2.5 text-sand"><Mark className="h-10 w-12" /><span className="font-serif text-[22px]">Annette Classics</span></a>
+            <a href="#home" className="inline-flex flex-col items-start gap-2 text-sand"><Mark className="h-10 w-[46px]" /><Wordmark className="text-[12px]" /></a>
             <p className="mt-3.5 max-w-[32ch] text-sm text-mint">Premium everyday eyewear from Abuja. Sunglasses, clear and anti-bluelight frames, delivered nationwide.</p>
           </div>
           <Col t="Information" links={[['About us', '#about'], ['Shop all', '#shop'], ['Just arrived', '#arrivals']]} />

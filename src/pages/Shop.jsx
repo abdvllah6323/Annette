@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { PRODUCTS, STORE, colOf } from '../data'
-import { Btn, Crumb, Img, fine } from '../ui'
+import { Btn, Crumb, Img, Select, fine } from '../ui'
 import { Grid } from '../components/Commerce'
 
 const TYPES = { all: () => true, sun: p => p.sun, frames: p => !p.sun, premium: p => p.col === 'premium' || p.col === 'titanium' }
@@ -37,7 +36,7 @@ export default function Shop({ kind, colId }) {
             <Img k={`col-${col.id}`} eager sizes="(max-width: 1240px) 100vw, 1240px" className="absolute inset-0" pos="50% 26%" />
             <div className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/20 to-transparent sm:bg-gradient-to-r sm:from-forest/80 sm:via-forest/30" />
             <div className="relative flex min-h-[420px] items-end p-3 sm:min-h-[380px] sm:p-8">
-              <div className="glass-ink max-w-xl rounded-[22px] p-5 text-paper sm:p-6">
+              <div className="glass-ink max-w-xl rounded-[22px] p-5 text-cream sm:p-6">
                 <Crumb light items={[['Shop', '#shop'], [col.short]]} />
                 <h1 className="text-[30px] sm:text-5xl">{col.name}</h1>
                 <p className="mt-2 text-sm text-white/80">{items.length} style{items.length === 1 ? '' : 's'}</p>
@@ -59,13 +58,7 @@ export default function Shop({ kind, colId }) {
             {chip(stock, () => setStock(v => !v), 'In stock')}
             {chip(sale, () => setSale(v => !v), 'On sale')}
           </div>
-          <label className="relative">
-            <span className="sr-only">Sort by</span>
-            <select value={sort} onChange={e => setSort(e.target.value)} className="min-h-[44px] appearance-none rounded-full border-[1.5px] border-line bg-white pl-4 pr-10 text-[15px]">
-              {[['top', 'Top selling'], ['new', 'Newest'], ['lo', 'Price: low to high'], ['hi', 'Price: high to low'], ['az', 'Name: A to Z']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-            <ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
-          </label>
+          <Select label="Sort" value={sort} onChange={setSort} options={[['top', 'Top selling'], ['new', 'Newest'], ['lo', 'Price: low to high'], ['hi', 'Price: high to low'], ['az', 'Name: A to Z']]} />
         </div>
         {fine && items.length > 0 && <p className="-mt-2 mb-4 text-[13px] text-muted">Tip: drag any product onto the bag icon to add it.</p>}
         <Grid items={items} empty={empty} />

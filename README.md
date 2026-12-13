@@ -36,6 +36,8 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 
 - **Palette:** forest `#0F3B2E` (dominant), sand `#F3EDE3` (support) and tangerine `#FF6B2C` (buttons and accents only).
 - **Type:** Fraunces for headings and Inter for text.
+- **Light and dark themes:** the toggle in the header switches themes with a circle that sweeps across the whole screen from the button (View Transitions API, with an instant fallback). The choice is remembered, and the default follows the device setting.
+- **Logo:** the AC monogram is traced from the store's original logo and set in the new palette, with the spaced-capitals wordmark.
 - **Glassmorphism:** frosted panels sit over photography in the hero, collection cards, banners and promo panels. The header, cart drawer, search, toasts and chips are frosted too, which suits an eyewear brand.
 
 ## Motion
@@ -51,7 +53,7 @@ The cart is a slide-in drawer, and search is a full-screen overlay.
 | 07 | Icon morphing | Menu to close, heart fill, bag to check, plus to check |
 | 08 | Expanding buttons | Quick add on cards, WhatsApp button |
 | 09 | Slide direction | Page transitions follow navigation depth; the product gallery slides the way you go |
-| 10 | Animated sorting | The shop grid re-flows on sort and filter |
+| 10 | Animated sorting | The shop grid re-flows on sort and filter; the custom sort dropdown has a sliding highlight and full keyboard support |
 | 11 | Drag and drop | Drag a product onto the bag icon; swipe or drag the product gallery |
 | 12 | Interruptible animations | Spring physics on drawers, tabs and the grid, so they reverse mid-flight |
 | 13 | Animated undo | Removing a cart item collapses it, and an undo toast slides it back |

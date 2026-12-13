@@ -1,24 +1,30 @@
-import { useEffect, useId, useRef, useState } from 'react'
-import { animate, motion, useInView, useMotionValue, useSpring } from 'framer-motion'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { Check, ChevronDown, Moon, Sun } from 'lucide-react'
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useSpring } from 'framer-motion'
 import { img, photo } from './data'
 
 export const spring = { type: 'spring', stiffness: 420, damping: 32 }
 export const soft = { type: 'spring', stiffness: 260, damping: 30 }
 export const fine = typeof matchMedia !== 'undefined' && matchMedia('(hover:hover) and (pointer:fine)').matches
 
-/* Logo: the store's AC monogram, redrawn in the new palette */
+/* Logo: the store's AC monogram, traced from the original and set in the new palette */
 export function Mark({ className = 'h-9 w-10', dot = '#FF6B2C' }) {
   return (
-    <svg viewBox="0 0 54 46" className={className} aria-hidden="true">
+    <svg viewBox="0 0 45 39" className={className} aria-hidden="true">
       <g fill="currentColor">
-        <path d="M5.2 1.6 L7.6 2.2 L16 22.5 L23.8 43.6 L13.2 44.2 L6.4 27 Z" />
-        <path d="M5.6 2.4 L6.6 2.6 L4.4 33.6 L3.3 33.6 Z" />
-        <path d="M1.6 33.2 H7.2 L6.2 34.6 H2.6 Z" />
-        <path d="M34 1.8 C24.4 5 20 13.6 20.1 23.2 C20.2 32.6 25 40 33.8 43.6 C31.4 37 30.9 30 31 23 C31.1 15.4 32 8.4 34 1.8 Z" />
+        <path d="M5.4 1.2 L6.8 1.2 L20.3 37.1 L10.8 37.1 L5.6 23.2 L1 12.6 Z" />
+        <path d="M0.8 28.7 H7.1 L3.9 31.3 Z" />
+        <path d="M30.2 1 C21.6 5 16.9 11.6 16.9 19.3 C16.9 27.2 21.6 33.6 30.2 37.9 C27.5 31.6 26.7 25.4 26.7 19.3 C26.7 13 27.6 7 30.2 1 Z" />
       </g>
-      <circle cx="47.2" cy="5.6" r="4.6" fill={dot} />
+      <circle cx="39.8" cy="5.3" r="4.1" fill={dot} />
     </svg>
   )
+}
+
+/* Wordmark as on the original logo: spaced capitals in a geometric sans */
+export function Wordmark({ className = '' }) {
+  return <span className={`whitespace-nowrap font-wordmark font-normal uppercase tracking-[.22em] ${className}`}>Annette Classics</span>
 }
 
 /* Responsive, lazy, fade-in photo from public/images */
@@ -29,7 +35,7 @@ export function Img({ k, sizes = '(max-width: 768px) 100vw, 50vw', className = '
   useEffect(() => { const el = ref.current; if (el?.complete && el.naturalWidth) setState('ok') }, [k])
   if (!p) return null
   return (
-    <div className={`${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative '}overflow-hidden bg-sand-2 ${className}`}>
+    <div className={`${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative '}overflow-hidden bg-sunk2 ${className}`}>
       {state !== 'error' && (
         <img
           ref={ref}
@@ -57,7 +63,7 @@ export function Btn({ href, variant = 'forest', magnetic = false, className = ''
     tang: 'bg-tang text-tang-ink hover:bg-tang-hover',
     line: 'border-[1.5px] border-current hover:bg-ink hover:text-paper hover:border-ink',
     lineLight: 'border-[1.5px] border-sand/70 text-sand hover:bg-sand hover:text-forest',
-    glass: 'glass text-ink hover:bg-white/75'
+    glass: 'glass text-ink hover:bg-card/75'
   }
   const cls = `group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-6 text-[15px] font-semibold transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-45 ${styles[variant]} ${className}`
   const Comp = href ? motion.a : motion.button
@@ -128,8 +134,8 @@ export function Heart({ on, onClick, label, className = '' }) {
     <motion.button whileTap={{ scale: 0.8 }} transition={spring} onClick={onClick} aria-pressed={on} aria-label={label}
       className={`grid h-10 w-10 place-items-center rounded-full ${className}`}>
       <motion.svg viewBox="0 0 24 24" className="h-5 w-5" animate={on ? { scale: [1, 1.35, 0.9, 1] } : { scale: 1 }} transition={{ duration: 0.45 }}>
-        <motion.path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20Z"
-          strokeWidth="1.8" strokeLinejoin="round" animate={{ fill: on ? '#FF6B2C' : 'rgba(255,107,44,0)', stroke: on ? '#FF6B2C' : '#13201A' }} transition={{ duration: 0.25 }} />
+        <path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20Z"
+          strokeWidth="1.8" strokeLinejoin="round" className={`transition-[fill,stroke] duration-200 ${on ? 'fill-tang stroke-tang' : 'fill-transparent stroke-ink'}`} />
       </motion.svg>
     </motion.button>
   )
@@ -141,5 +147,113 @@ export function Crumb({ items, light }) {
       <a href="#home" className={light ? 'hover:underline' : 'hover:text-ink hover:underline'}>Home</a>
       {items.map(([l, h], i) => <span key={i} className="flex gap-2"><span aria-hidden>/</span>{h ? <a href={h} className={light ? 'hover:underline' : 'hover:text-ink hover:underline'}>{l}</a> : <span className={light ? 'text-white' : 'text-ink'}>{l}</span>}</span>)}
     </nav>
+  )
+}
+
+/* Custom dropdown (listbox) with keyboard support, a sliding highlight and a check that pops in */
+export function Select({ value, options, onChange, label, className = '' }) {
+  const [open, setOpen] = useState(false)
+  const [hi, setHi] = useState(() => Math.max(0, options.findIndex(o => o[0] === value)))
+  const root = useRef(null), list = useRef(null)
+  const id = useId()
+  const cur = options.find(o => o[0] === value) || options[0]
+  useEffect(() => {
+    if (!open) return
+    setHi(Math.max(0, options.findIndex(o => o[0] === value)))
+    const away = e => { if (!root.current?.contains(e.target)) setOpen(false) }
+    addEventListener('pointerdown', away)
+    setTimeout(() => list.current?.focus(), 0)
+    return () => removeEventListener('pointerdown', away)
+  }, [open])
+  const pick = i => { onChange(options[i][0]); setOpen(false); root.current?.querySelector('button')?.focus() }
+  const onKey = e => {
+    const n = options.length
+    if (e.key === 'ArrowDown') { e.preventDefault(); setHi(h => (h + 1) % n) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi(h => (h - 1 + n) % n) }
+    else if (e.key === 'Home') { e.preventDefault(); setHi(0) }
+    else if (e.key === 'End') { e.preventDefault(); setHi(n - 1) }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(hi) }
+    else if (e.key === 'Escape' || e.key === 'Tab') { setOpen(false) }
+  }
+  return (
+    <div ref={root} className={`relative ${className}`}>
+      <motion.button type="button" whileTap={{ scale: 0.96 }} aria-haspopup="listbox" aria-expanded={open} aria-label={`${label}: ${cur[1]}`}
+        onClick={() => setOpen(v => !v)} onKeyDown={e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true) } }}
+        className={`flex min-h-[44px] items-center gap-2 rounded-full border-[1.5px] bg-card pl-4 pr-3 text-[15px] transition-colors ${open ? 'border-forest dark:border-mint/60' : 'border-line hover:border-forest dark:hover:border-mint/60'}`}>
+        <span className="text-muted">{label}:</span>
+        <span className="relative overflow-hidden font-medium">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span key={cur[0]} className="block" initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={spring}>{cur[1]}</motion.span>
+          </AnimatePresence>
+        </span>
+        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={spring}><ChevronDown size={16} /></motion.span>
+      </motion.button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul ref={list} role="listbox" tabIndex={-1} aria-label={label} aria-activedescendant={`${id}-${hi}`} onKeyDown={onKey}
+            initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 500, damping: 34 }}
+            className="glass absolute right-0 top-[calc(100%+8px)] z-30 min-w-[240px] origin-top-right rounded-2xl p-1.5 outline-none sm:left-auto max-sm:left-0 max-sm:right-auto max-sm:origin-top-left">
+            {options.map(([v, l], i) => (
+              <li key={v} id={`${id}-${i}`} role="option" aria-selected={v === value}
+                onPointerEnter={() => setHi(i)} onClick={() => pick(i)}
+                className="relative flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-xl px-3.5 text-[15px]">
+                {hi === i && <motion.span layoutId={`${id}-hl`} className="absolute inset-0 rounded-xl bg-forest/[.08] dark:bg-white/[.07]" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
+                <span className={`relative ${v === value ? 'font-semibold' : ''}`}>{l}</span>
+                <AnimatePresence>
+                  {v === value && <motion.span className="relative text-tang" initial={{ scale: 0, rotate: -45 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={spring}><Check size={17} strokeWidth={2.4} /></motion.span>}
+                </AnimatePresence>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+/* Theme: light or dark, switched with a circle that sweeps over the whole screen from the toggle */
+const readTheme = () => {
+  try { const t = localStorage.getItem('ac-theme'); if (t) return t } catch { /* storage unavailable */ }
+  const attr = document.documentElement.getAttribute('data-theme')
+  if (attr === 'dark' || attr === 'light') return attr
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+export function useTheme() {
+  const [theme, setTheme] = useState(readTheme)
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#09130F' : '#0F3B2E')
+  }, [theme])
+  const toggle = useCallback(e => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    try { localStorage.setItem('ac-theme', next) } catch { /* storage unavailable */ }
+    const apply = () => { flushSync(() => setTheme(next)); document.documentElement.classList.toggle('dark', next === 'dark') }
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || calm) return apply()
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = r.left + r.width / 2, y = r.top + r.height / 2
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    const t = document.startViewTransition(apply)
+    t.ready.then(() => document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }
+    )).catch(() => {})
+  }, [theme])
+  return [theme, toggle]
+}
+
+export function ThemeToggle({ className = '' }) {
+  const [theme, toggle] = useTheme()
+  const dark = theme === 'dark'
+  return (
+    <motion.button whileTap={{ scale: 0.86 }} transition={spring} onClick={toggle} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={`relative grid h-11 w-11 place-items-center overflow-hidden rounded-full transition-colors [@media(hover:hover)]:hover:bg-forest/[.07] dark:[@media(hover:hover)]:hover:bg-white/[.08] ${className}`}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span key={theme} initial={{ y: dark ? 18 : -18, rotate: -90, opacity: 0 }} animate={{ y: 0, rotate: 0, opacity: 1 }} exit={{ y: dark ? -18 : 18, rotate: 90, opacity: 0 }} transition={spring}>
+          {dark ? <Sun size={21} strokeWidth={1.8} /> : <Moon size={20} strokeWidth={1.8} />}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   )
 }
