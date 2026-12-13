@@ -40,5 +40,5 @@ export const Feather = make('feather')
 export const Star = make('star')
 export const WhatsAppIcon = make('whatsapp')
 
-export const MapRoute = make('map-location-track')
+export const Parcel = make('box-open')
 export const Gift = make('gift')
