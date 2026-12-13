@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annette Classics redesign</title>
+<meta name="claude:search" content="A redesigned online eyewear store concept with a home page, shop with filters and sorting, product pages, cart drawer, FAQ, returns and contact pages. Deep forest green and warm sand with tangerine buttons, a serif display face and drawn glasses illustrations. Built as a pitch prototype for an e-commerce sunglasses and optical frames shop, with springy micro-interactions like a sliding tab indicator, magnetic buttons, animated sorting and undo in the cart.">
+<meta name="theme-color" content="#0F3B2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 54 46"><g fill="currentColor"><path d="M5.2 1.6 L7.6 2.2 L16 22.5 L23.8 43.6 L13.2 44.2 L6.4 27 Z"/><path d="M5.6 2.4 L6.6 2.6 L4.4 33.6 L3.3 33.6 Z"/><path d="M1.6 33.2 H7.2 L6.2 34.6 H2.6 Z"/><path d="M34 1.8 C24.4 5 20 13.6 20.1 23.2 C20.2 32.6 25 40 33.8 43.6 C31.4 37 30.9 30 31 23 C31.1 15.4 32 8.4 34 1.8 Z"/></g><circle cx="47.2" cy="5.6" r="4.6" fill="#FF6B2C"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></g></symbol>
+  <symbol id="i-lens" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="17" r="6"/><circle cx="23" cy="17" r="6"/><path d="M15 16c.7-1 1.3-1 2 0M3 16 1 11M29 16l2-5"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g></symbol>
+  <symbol id="i-feather" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27 21 11M8 24h9l8-8a6 6 0 0 0-9-9l-8 8v9"/></g></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
+</svg>
+
+<a class="sr" href="#view">Skip to content</a>
+
+<div class="announce" role="region" aria-label="Store announcements">
+  <ul id="ann">
+    <li>Next-day delivery within <b>Abuja</b></li>
+    <li>Interstate delivery in 3 to 7 business days after dispatch</li>
+    <li>Free delivery on orders of <b>₦100,000</b> and above</li>
+  </ul>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-row">
+    <div class="nav-l">
+      <button class="ibtn only-m" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="burger"><i></i><i></i><i></i></span></button>
+      <button class="ibtn only-m" data-search aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <a class="only-d" href="#shop" data-nav="shop">Shop all</a>
+      <div class="dd-wrap only-d" id="dd">
+        <button class="dd" aria-expanded="false" aria-controls="ddPanel">Collections <svg><use href="#i-down"/></svg></button>
+        <div class="dd-panel" id="ddPanel"></div>
+      </div>
+      <a class="only-d" href="#about" data-nav="about">About</a>
+    </div>
+    <a class="logo" href="#home" aria-label="Annette Classics home">
+      <svg style="color:var(--forest)"><use href="#mark"/></svg>
+      <b>Annette Classics</b>
+    </a>
+    <div class="nav-r">
+      <button class="ibtn only-d" data-search aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <a class="ibtn only-d" href="#account" aria-label="Account"><svg><use href="#i-user"/></svg></a>
+      <a class="ibtn only-d" href="#wishlist" aria-label="Wishlist"><svg><use href="#i-heart"/></svg><span class="badge" id="wishCount">0</span></a>
+      <button class="ibtn" id="cartBtn" aria-label="Open cart"><svg><use href="#i-bag"/></svg><span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="#home" style="color:var(--sand)"><svg style="width:46px;height:46px"><use href="#mark"/></svg><b style="font-size:22px">Annette Classics</b></a>
+        <p>Premium everyday eyewear from Abuja. Sunglasses, clear and anti-bluelight frames, delivered nationwide.</p>
+      </div>
+      <div><h4>Information</h4><a href="#about">About us</a><a href="#shop">Shop all</a><a href="#arrivals">Just arrived</a></div>
+      <div><h4>Help</h4><a href="#faq">FAQs</a><a href="#returns">Return policy</a><a href="#contact">Contact us</a></div>
+      <div><h4>Account</h4><a href="#account">My account</a><a href="#wishlist">My wishlist</a><a href="#account">My orders</a></div>
+    </div>
+    <div class="f-bot"><span>© 2026 Annette Classics · Abuja, FCT · +234 815 830 9981</span><span>Redesign concept</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/2348158309981" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg><span>Replies in about 10 minutes</span></a>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cart" aria-label="Cart" aria-hidden="true">
+  <div class="dr-h"><h3>Your cart <span class="small" id="cartN"></span></h3><button class="ibtn" data-close aria-label="Close cart"><svg><use href="#i-x"/></svg></button></div>
+  <div class="dr-b" id="cartBody"></div>
+  <div class="dr-f" id="cartFoot">
+    <div class="ship" id="shipMsg"></div>
+    <div class="prog"><i id="shipBar"></i></div>
+    <div class="sum"><span>Subtotal</span><span class="price" id="subtotal">₦0</span></div>
+    <button class="btn btn-tang mag" id="checkout">Checkout <svg class="arrow"><use href="#i-arrow"/></svg></button>
+  </div>
+</aside>
+
+<aside class="drawer left" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="dr-h"><a class="logo" href="#home"><svg style="color:var(--forest)"><use href="#mark"/></svg><b>Annette Classics</b></a><button class="ibtn" data-close aria-label="Close menu"><svg><use href="#i-x"/></svg></button></div>
+  <nav class="dr-b mnav" id="mnav"></nav>
+</aside>
+
+<div class="search" id="search" role="dialog" aria-label="Search products" aria-hidden="true">
+  <div class="wrap">
+    <div class="s-in"><svg style="width:28px"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search frames, sunnies…" autocomplete="off"><button class="ibtn" data-close aria-label="Close search"><svg><use href="#i-x"/></svg></button></div>
+    <div class="s-res" id="sres"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
